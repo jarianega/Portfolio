@@ -1,0 +1,12 @@
+body {
+}
+
+h2 {
+    width: 100%;
+    text-align: center;
+}
+
+.learning-goals {
+    text-align: left;
+    display: flex;
+}

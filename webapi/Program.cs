@@ -29,9 +29,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-//Skal indeholde:
-//• En(b)log - sektion, hvor du kan poste det du arbejder med
-//• Læringsplan, hvor man kan se, hvad du har tænkt at arbejde med de næste to uger (se figuren nedenfor)
-//• En liste/side over dine læringsmål – disse kommer vi tilbage til senere.
-//• En litteraturliste over den litteratur du har brugt gennem semesteret.

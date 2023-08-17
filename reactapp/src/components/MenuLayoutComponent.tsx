@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import './MenuLayoutComponent.css';
 
 export default function MenuLayoutComponent(props: {
@@ -7,9 +7,14 @@ export default function MenuLayoutComponent(props: {
 
     return <div>
         <MenuComponent />
-        <div>
-            Julie portefølje
-        </div>
+        <h2
+            style={{
+                position: "absolute",
+                top: "0px"
+            }}
+        >
+            Portefølje Julie Gerdes
+        </h2>
         {props.children}
     </div>
 }
@@ -28,15 +33,15 @@ function MenuComponent() {
             isOpen ?
                 <>
                     <div className="menu">
-                        <a href="Blog">Blog</a>
-                        <a href="Læringsplan">Læringsplan</a>
-                        <a href="Læringsmål">Læringsmål</a>
-                        <a href="Litteratur">Litteratur</a>
+                        <a href="blog">Blog</a>
+                        <a href="laeringsplan">Læringsplan</a>
+                        <a href="laeringsmaal">Læringsmål</a>
+                        <a href="litteratur">Litteratur</a>
                     </div>
                     <button
                         style={{
                             placeSelf: "flex-start"
-                        } }
+                        }}
                         onClick={() => setIsOpen(false)}>
                         X
                     </button>
