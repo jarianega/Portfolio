@@ -5,7 +5,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-export default function LearningPlanComponent() {
+export default function LearningPlanComponent(props: { learningPlan: LearningPlansByWeekNumbers }) {
     function createData(
         subject: string,
         subTarget: string,
@@ -20,9 +20,24 @@ export default function LearningPlanComponent() {
         };
     }
 
+    const machineLearning = props.learningPlan.machineLearning;
+    const softwareSecurity = props.learningPlan.softwareSecurity;
+
     const rows = [
-        createData('Machine learning', "", "", "", "", "", ""),
-        createData('Sikker software', "", "", "", "", "", ""),
+        createData("Machine learning",
+            machineLearning.subTarget,
+            machineLearning.activities,
+            machineLearning.fulFilmentCriteria,
+            machineLearning.status,
+            machineLearning.reflection,
+            machineLearning.evaluation),
+        createData("Software sikkerhed",
+            softwareSecurity.subTarget,
+            softwareSecurity.activities,
+            softwareSecurity.fulFilmentCriteria,
+            softwareSecurity.status,
+            softwareSecurity.reflection,
+            softwareSecurity.evaluation),
     ];
 
     return (
@@ -60,4 +75,19 @@ export default function LearningPlanComponent() {
             </Table>
         </TableContainer>
     );
+}
+
+interface LearningPlanBySubject {
+    subTarget: string,
+    activities: string,
+    fulFilmentCriteria: string,
+    status: string,
+    reflection: string,
+    evaluation: string
+}
+
+export interface LearningPlansByWeekNumbers {
+    weekNumbers: string,
+    machineLearning: LearningPlanBySubject,
+    softwareSecurity: LearningPlanBySubject
 }

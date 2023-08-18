@@ -2,11 +2,17 @@
 
 namespace webapi.Controllers
 {
-    public class LitteratureController : Controller
+    [Route("litterature")]
+    public class LitteratureController : ControllerBase
     {
-        public IActionResult Index()
+        [HttpGet("")]
+        public List<string> GetLitterature()
         {
-            return View();
+            return new List<string>
+            {
+                "Kilde",
+                "Kilde"
+            };
         }
     }
 }

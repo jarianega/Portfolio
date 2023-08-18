@@ -1,31 +1,20 @@
-import LearningGoalsComponent from "../components/LearningGoalsComponent"
+import LearningGoalsComponent, { LearningGoalsBySubject } from "../components/LearningGoalsComponent"
+import { useGetRequest } from "../hooks/requests";
 
 export default function LearningGoals() {
-    const knowledgeML = [
-        "Overordnede begreber inden for machine learning",
-        "Forskellige typer af algoritmer inden for machine learning",
-        "Forskellige typer af frameworks til brug af udvikling af machine learning"
-    ];
-    const skillsML = [
-        "Brug af *et framework*",
-        "Udvikling af machine learning modeller",
-        "Træning af machine learning modeller"
-    ];
-    const competenciesML = [
-        "Vurdering af hvilken type algoritme det er fordelagtigt at bruge hvornår",
-        "Vurdering af datatype/-mængde"
-    ];
-    const knowledgeSecurity = [
-        "Typer af angreb",
-        "Typiske sårbarheder"
-    ];
-    const skillsSecurity = [
-        "Identificering af * specifikke sårbarheder *",
-        "Kode løsninger"
-    ];
-    const competenciesSecurity = [
-        "Vurdering af hvilken løsning, der er fordelagtigt til hvilken sårbarhed",
-        "Vurdering af, hvor det er fordelagtigt at fokusere på sikkerhed"];
+    const emptyLearningsGoalsResponse = {
+        machineLearning: {
+            knowledge: [],
+            skills: [],
+            competencies: []
+        }, softwareSecurity: {
+            knowledge: [],
+            skills: [],
+            competencies: []
+        }
+    }
+
+    const learningGoals = useGetRequest<LearningsGoalsResponse>("learning-goals", emptyLearningsGoalsResponse);
 
     return <div>
         <h1>Læringsmål</h1>
@@ -35,14 +24,15 @@ export default function LearningGoals() {
             }}>
             <LearningGoalsComponent
                 subject="Machine learning"
-                knowledge={knowledgeML}
-                skills={skillsML}
-                competencies={competenciesML} />
+                learningGoals={learningGoals.machineLearning} />
             <LearningGoalsComponent
                 subject="Software sikkerhed"
-                knowledge={knowledgeSecurity}
-                skills={skillsSecurity}
-                competencies={competenciesSecurity} />
+                learningGoals={learningGoals.softwareSecurity} />
         </div>
     </div>
+}
+
+interface LearningsGoalsResponse {
+    machineLearning: LearningGoalsBySubject,
+    softwareSecurity: LearningGoalsBySubject
 }

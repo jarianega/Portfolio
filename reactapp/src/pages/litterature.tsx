@@ -1,5 +1,8 @@
+import { useGetRequest } from "../hooks/requests";
+
 export default function Litterature() {
-    const litterature = ["a", "b", "c"];
+    const litterature = useGetRequest<string[]>("litterature", []);
+
     return <>
         <h1>Litteratur</h1>
         <ul style={{

@@ -2,11 +2,25 @@
 
 namespace webapi.Controllers
 {
-    public class BlogController : Controller
+    [Route("blog")]
+    public class BlogController : ControllerBase
     {
-        public IActionResult Index()
+        [HttpGet("posts")]
+        public List<BlogPost> GetBlogPosts()
         {
-            return View();
+            var first = new BlogPost(
+                "18/8-2023",
+                "Første post"
+                );
+
+            return new List<BlogPost>
+            {
+                first
+            };
         }
     }
 }
+
+public record BlogPost(
+    string Date,
+    string Text);

@@ -1,15 +1,16 @@
-import LearningPlanComponent from "../components/LearningPlanComponent";
+import LearningPlanComponent, { LearningPlansByWeekNumbers } from "../components/LearningPlanComponent";
+import { useGetRequest } from "../hooks/requests";
 
 export default function LearningPlan() {
-    const dates: string[] = ["Uge 34-35", "Uge 36-37"];
+    const learningPlans = useGetRequest<LearningPlansByWeekNumbers[]>("learning-plans", []);
 
     return <>
         <h1>Læringsplan</h1>
-        {dates.map((date) => {
+        {learningPlans.map((learningPlan) => {
             return <>
-                <h2>{date}</h2>
-                <LearningPlanComponent />
-                </>
+                <h2>{learningPlan.weekNumbers}</h2>
+                <LearningPlanComponent learningPlan={learningPlan} />
+            </>
         })}
     </>
 }

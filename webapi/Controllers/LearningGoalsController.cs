@@ -3,31 +3,71 @@ using webapi.Models;
 
 namespace webapi.Controllers;
 
-[ApiController]
-[Route("[controller]")]
+[Route("learning-goals")]
 public class LearningGoalsController : ControllerBase
 {
-    private static readonly string[] Summaries = new[]
+    [HttpGet("")]
+    public LearningsGoalsResponse GetLearningGoals()
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
-
-    private readonly ILogger<LearningGoalsController> _logger;
-
-    public LearningGoalsController(ILogger<LearningGoalsController> logger)
-    {
-        _logger = logger;
-    }
-
-    [HttpGet(Name = "GetWeatherForecast")]
-    public IEnumerable<WeatherForecast> Get()
-    {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        var knowledgeMachineLearning = new List<string>
         {
-            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-        })
-        .ToArray();
+            "Overordnede begreber inden for machine learning",
+            "Forskellige typer af algoritmer inden for machine learning",
+            "Forskellige typer af frameworks til brug af udvikling af machine learning"
+        };
+
+        var skillsMachineLearning = new List<string>
+        {
+            "Brug af *et framework*",
+            "Udvikling af machine learning modeller",
+            "Træning af machine learning modeller"
+        };
+
+        var competenciesMachineLearning = new List<string>
+        {
+            "Vurdering af hvilken type algoritme det er fordelagtigt at bruge hvornår",
+            "Vurdering af datatype/-mængde"
+        };
+
+        var machineLearning = new LearningGoalsBySubject(
+            knowledgeMachineLearning,
+            skillsMachineLearning,
+            competenciesMachineLearning
+            );
+
+        var knowledgeSoftwareSecurity = new List<string>
+        {
+            "Typer af angreb",
+            "Typiske sårbarheder"
+        };
+
+        var skillsSoftwareSecurity = new List<string>
+        {
+            "Identificering af * specifikke sårbarheder *",
+            "Kode løsninger"
+        };
+
+        var competenciesSoftwareSecurity = new List<string>
+        {
+            "Vurdering af hvilken løsning, der er fordelagtigt til hvilken sårbarhed",
+            "Vurdering af, hvor det er fordelagtigt at fokusere på sikkerhed"
+        };
+
+        var softwareSecurity = new LearningGoalsBySubject(
+            knowledgeSoftwareSecurity,
+            skillsSoftwareSecurity,
+            competenciesSoftwareSecurity
+            );
+
+        return new LearningsGoalsResponse(machineLearning, softwareSecurity);
     }
 }
+
+public record LearningGoalsBySubject(
+    List<string> Knowledge,
+    List<string> Skills,
+    List<string> Competencies);
+
+public record LearningsGoalsResponse(
+    LearningGoalsBySubject MachineLearning,
+    LearningGoalsBySubject SoftwareSequrity);
