@@ -2,7 +2,7 @@ import LearningGoalsComponent, { LearningGoalsBySubject } from "../components/Le
 import { useGetRequest } from "../hooks/requests";
 
 export default function LearningGoals() {
-    const emptyLearningsGoalsResponse = {
+    const emptyLearningsGoalsResponse: LearningsGoalsResponse = {
         machineLearning: {
             knowledge: [],
             skills: [],

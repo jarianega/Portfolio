@@ -70,4 +70,4 @@ public record LearningGoalsBySubject(
 
 public record LearningsGoalsResponse(
     LearningGoalsBySubject MachineLearning,
-    LearningGoalsBySubject SoftwareSequrity);
+    LearningGoalsBySubject SoftwareSecurity);
