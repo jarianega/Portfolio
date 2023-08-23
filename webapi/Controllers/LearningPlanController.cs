@@ -8,19 +8,22 @@ namespace webapi.Controllers
         [HttpGet("")]
         public List<LearningPlansByWeekNumbers> GetLearningPlans()
         {
-            var machineLearningW3435 = new LearningPlanBySubject(
-                "Orientere mig",
-                "Tutorials",
-                "Overblik",
+            var machineLearningW3435 = new LearningPlanBySubject
+            (
+                "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
+                "Skabe sammenhæng til sikker software",
+                "Orientere mig på nettet, se tutorials",
+                "Struktureret overblik i form af noter (med litteraturhenvisninger)",
                 "",
                 "",
                 ""
-                );
+            );
 
             var softwareSecurityW3435 = new LearningPlanBySubject(
-                "Orientere mig",
-                "Tutorials",
-                "Overblik",
+                "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
+                "Skabe sammenhæng til machine learning",
+                "Orientere mig på nettet, se tutorials",
+                "Struktureret overblik i form af noter (med litteraturhenvisninger)",
                 "",
                 "",
                 ""
