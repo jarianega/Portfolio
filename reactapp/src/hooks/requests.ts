@@ -5,7 +5,10 @@ export function useGetRequest<T>(relativeUrl: string, defaultValue: T) {
 
     useEffect(() => {
         async function fetchData() {
-            const response = await fetch(`https://localhost:7207/${relativeUrl}`);
+            const baseUrl = import.meta.env.MODE === "development" ?
+                "https://localhost:7207" :
+                "https://portfolio-jarianega.azurewebsites.net";
+            const response = await fetch(`${baseUrl}/${relativeUrl}`);
             setData(await response.json());
         }
 
