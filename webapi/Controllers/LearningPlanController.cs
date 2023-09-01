@@ -8,7 +8,43 @@ namespace webapi.Controllers
         [HttpGet("")]
         public List<LearningPlansByWeekNumbers> GetLearningPlans()
         {
-            var machineLearningW3435 = new LearningPlanBySubject
+            return new List<LearningPlansByWeekNumbers>
+            {
+                //Week3637(),
+                Week3435()
+            };
+        }
+
+        private LearningPlansByWeekNumbers Week3637()
+        {
+            var machineLearning = new LearningPlanBySubject
+            (
+                "Fortsat danne overblik, desuden afprøve framework",
+                "Lave 'prototype' i ML.NET",
+                "Fungerende program",
+                "",
+                "",
+                ""
+            );
+
+            var softwareSecurity = new LearningPlanBySubject(
+                "Fortsat danne overblik, desuden afprøve framework",
+                "Lave 'prototype' i YARP",
+                "Fungerende program",
+                "",
+                "",
+                ""
+                );
+
+            return new LearningPlansByWeekNumbers(
+               "Uge 36-37",
+               machineLearning,
+               softwareSecurity);
+        }
+
+        private LearningPlansByWeekNumbers Week3435()
+        {
+            var machineLearning = new LearningPlanBySubject
             (
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
                 "Skabe sammenhæng til sikker software",
@@ -19,7 +55,7 @@ namespace webapi.Controllers
                 ""
             );
 
-            var softwareSecurityW3435 = new LearningPlanBySubject(
+            var softwareSecurity = new LearningPlanBySubject(
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
                 "Skabe sammenhæng til machine learning",
                 "Orientere mig på nettet, se tutorials",
@@ -29,15 +65,10 @@ namespace webapi.Controllers
                 ""
                 );
 
-            var week3435 = new LearningPlansByWeekNumbers(
+             return new LearningPlansByWeekNumbers(
                 "Uge 34-35",
-                machineLearningW3435,
-                softwareSecurityW3435);
-
-            return new List<LearningPlansByWeekNumbers>
-            {
-                week3435
-            };
+                machineLearning,
+                softwareSecurity);
         }
     }
 }

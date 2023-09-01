@@ -142,6 +142,7 @@ function PersistentDrawerLeft(props: { children: React.ReactNode }) {
         { title: "Hjem", relativeUrl: "/" },
         { title: "Blog", relativeUrl: "/blog" },
         { title: "Læringsplan", relativeUrl: "/laeringsplan" },
+        { title: "Projekt i samarbejde med Nolek", relativeUrl: "/projekt" },
         { title: "Læringsmål", relativeUrl: "/laeringsmaal" },
         { title: "Litteratur", relativeUrl: "/litteratur" }
     ]

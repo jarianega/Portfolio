@@ -37,14 +37,15 @@ public class LearningGoalsController : ControllerBase
 
         var knowledgeSoftwareSecurity = new List<string>
         {
-            "Typer af angreb",
-            "Typiske sårbarheder"
+            "Typer af angreb (inden for webapplikationssikkerhed?)",
+            "Typiske sårbarheder",
+            "Typer af forsvar"
         };
 
         var skillsSoftwareSecurity = new List<string>
         {
-            "Identificering af * specifikke sårbarheder *",
-            "Kode løsninger"
+            "Identificering og opsnapning af *specifikke sårbarheder *",
+            "Reverse proxy"
         };
 
         var competenciesSoftwareSecurity = new List<string>
