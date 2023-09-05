@@ -44,13 +44,13 @@ public class LearningGoalsController : ControllerBase
 
         var skillsSoftwareSecurity = new List<string>
         {
-            "Identificering og opsnapning af *specifikke sårbarheder *",
+            "Identificering og opsnapning af *specifikke sårbarheder*",
             "Reverse proxy"
         };
 
         var competenciesSoftwareSecurity = new List<string>
         {
-            "Vurdering af hvilken løsning, der er fordelagtigt til hvilken sårbarhed",
+            "Vurdering af hvilken løsning, der er fordelagtig til hvilken sårbarhed",
             "Vurdering af, hvor det er fordelagtigt at fokusere på sikkerhed"
         };
 

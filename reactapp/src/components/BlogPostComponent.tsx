@@ -1,0 +1,41 @@
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
+import Container from '@mui/material/Container';
+import { useState } from 'react';
+import { BlogPost } from '../pages/blog';
+
+export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: boolean }) {
+    const [isOpen, setIsOpen] = useState(props.isOpen);
+    let blogPost = props.blogPost;
+
+    return <Container
+        style={{
+            paddingBottom: "50px",
+            width: "750px"
+        }}>
+        <Divider
+            style={{
+                backgroundColor: "white",
+                width: "100%",
+                marginBottom: "50px"
+            }} />
+        <h3>{blogPost.date}</h3>
+        <h4>{isOpen ? blogPost.text : `${blogPost.text.substring(0, 170)}...`}</h4>
+        {isOpen &&
+            <h6
+                style={{
+                    display: "flex",
+                    alignSelf: "center",
+                    marginBottom: "5px"
+                }}>
+                {`Tags: ${blogPost.tags}`}
+            </h6>
+        }
+        <Button
+            variant="text"
+            onClick={() => setIsOpen(!isOpen)}
+        >
+            {isOpen ? "Læs mindre" : "Læs mere"}
+        </Button>
+    </Container>
+}

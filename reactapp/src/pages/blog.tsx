@@ -1,8 +1,36 @@
-import BlogPostSnippetsComponent from "../components/BlogPostSnippetsComponent";
+import { useState } from "react";
+import BlogPostComponent from "../components/BlogPostComponent";
+import TagFilterComponent from "../components/TagFilterComponent";
+import { useGetRequest } from "../hooks/requests";
 
 export default function Blog() {
+    const blogPosts = useGetRequest<BlogPost[]>("blog/posts", []);
+    const [selectedTag, setSelectedTag] = useState<string>();
+
     return <>
         <h1>Blog</h1>
-        <BlogPostSnippetsComponent />
+        <TagFilterComponent
+            data={blogPosts}
+            selected={selectedTag}
+            onChange={(e) => setSelectedTag(e.target.value)} />
+        <div
+            style={{
+                marginTop: "50px",
+                display: "grid"
+            }}>
+            {blogPosts.map((blogPost) => {
+                if (!selectedTag || blogPost.tags.includes(selectedTag)) {
+                    return <BlogPostComponent
+                        blogPost={blogPost}
+                        isOpen={false} />
+                }
+            })}
+        </div>
     </>
+}
+
+export interface BlogPost {
+    date: string,
+    text: string,
+    tags: string[]
 }

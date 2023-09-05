@@ -8,7 +8,6 @@ export default function LearningPlan() {
         <h1>Læringsplan</h1>
         {learningPlans.map((learningPlan) => {
             return <>
-                <h2>{learningPlan.weekNumbers}</h2>
                 <LearningPlanComponent learningPlan={learningPlan} />
             </>
         })}

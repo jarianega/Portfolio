@@ -25,58 +25,7 @@ export default function MenuLayoutComponent(props: {
 }) {
 
     return <PersistentDrawerLeft children={props.children} />
-    //<div>
-    //    <h2
-    //        style={{
-    //            position: "absolute",
-    //            top: "0px",
-    //            display: "flex"
-    //        }}
-    //    >
-    //        Portefølje Julie Gerdes
-    //    </h2>
-    //    {props.children}
-    //</div>
 }
-
-//function MenuComponent() {
-//    const [isOpen, setIsOpen] = useState(false);
-
-//    return
-//    <div
-//        style={{
-//            position: "absolute",
-//            top: "0px",
-//            left: "0px",
-//            display: "flex"
-//        }}>
-//        {
-//            isOpen ?
-//                <>
-//                    <div className="menu">
-//                        <a href="blog">Blog</a>
-//                        <a href="laeringsplan">Læringsplan</a>
-//                        <a href="laeringsmaal">Læringsmål</a>
-//                        <a href="litteratur">Litteratur</a>
-//                    </div>
-//                    <button
-//                        style={{
-//                            placeSelf: "flex-start"
-//                        }}
-//                        onClick={() => setIsOpen(false)}>
-//                        X
-//                    </button>
-//                </>
-//                :
-//                <button
-//                    onClick={() => setIsOpen(true)}>
-//                    ☰
-//                </button>
-//        }
-//    </div>
-//}
-
-
 
 const drawerWidth = 240;
 
@@ -139,8 +88,7 @@ function PersistentDrawerLeft(props: { children: React.ReactNode }) {
     const [open, setOpen] = useState(false);
 
     const menuItems: MenuItem[] = [
-        { title: "Hjem", relativeUrl: "/" },
-        { title: "Blog", relativeUrl: "/blog" },
+        { title: "Blog", relativeUrl: "/" },
         { title: "Læringsplan", relativeUrl: "/laeringsplan" },
         { title: "Projekt i samarbejde med Nolek", relativeUrl: "/projekt" },
         { title: "Læringsmål", relativeUrl: "/laeringsmaal" },

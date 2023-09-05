@@ -5,6 +5,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
+import Container from '@mui/material/Container/Container';
 export default function LearningPlanComponent(props: { learningPlan: LearningPlansByWeekNumbers }) {
     function createData(
         subject: string,
@@ -27,31 +28,32 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
         createData("Machine learning",
             machineLearning.subTarget,
             machineLearning.activities,
-            machineLearning.fulFilmentCriteria,
+            machineLearning.fulfilmentCriteria,
             machineLearning.status,
             machineLearning.reflection,
             machineLearning.evaluation),
         createData("Software sikkerhed",
             softwareSecurity.subTarget,
             softwareSecurity.activities,
-            softwareSecurity.fulFilmentCriteria,
+            softwareSecurity.fulfilmentCriteria,
             softwareSecurity.status,
             softwareSecurity.reflection,
             softwareSecurity.evaluation),
     ];
 
-    return (
+    return <Container style={{ paddingBlockEnd: "50px" }}>
+        <h2>{props.learningPlan.weekNumbers}</h2>
         <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead>
                     <TableRow>
-                        <TableCell>Fag</TableCell>
-                        <TableCell align="right">Delmål</TableCell>
-                        <TableCell align="right">Aktiviteter</TableCell>
-                        <TableCell align="right">Opfyldelseskriterier</TableCell>
-                        <TableCell align="right">Status</TableCell>
-                        <TableCell align="right">Refleksion</TableCell>
-                        <TableCell align="right">Evaluering</TableCell>
+                        <TableCell align="center">Fag</TableCell>
+                        <TableCell align="center">Delmål</TableCell>
+                        <TableCell align="center">Aktiviteter</TableCell>
+                        <TableCell align="center">Opfyldelseskriterier</TableCell>
+                        <TableCell align="center">Status</TableCell>
+                        <TableCell align="center">Refleksion</TableCell>
+                        <TableCell align="center">Evaluering</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -63,24 +65,24 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
                             <TableCell component="th" scope="row">
                                 {row.subject}
                             </TableCell>
-                            <TableCell align="right">{row.subTarget}</TableCell>
-                            <TableCell align="right">{row.activities}</TableCell>
-                            <TableCell align="right">{row.fulfilmentCriteria}</TableCell>
-                            <TableCell align="right">{row.status}</TableCell>
-                            <TableCell align="right">{row.reflection}</TableCell>
-                            <TableCell align="right">{row.evaluation}</TableCell>
+                            <TableCell>{row.subTarget}</TableCell>
+                            <TableCell>{row.activities}</TableCell>
+                            <TableCell>{row.fulfilmentCriteria}</TableCell>
+                            <TableCell>{row.status}</TableCell>
+                            <TableCell>{row.reflection}</TableCell>
+                            <TableCell>{row.evaluation}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
             </Table>
         </TableContainer>
-    );
+    </Container>
 }
 
 interface LearningPlanBySubject {
     subTarget: string,
     activities: string,
-    fulFilmentCriteria: string,
+    fulfilmentCriteria: string,
     status: string,
     reflection: string,
     evaluation: string

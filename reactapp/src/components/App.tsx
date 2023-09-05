@@ -19,8 +19,7 @@ export default function App() {
         <ThemeProvider theme={darkTheme}>
             <CssBaseline />
             <MenuLayoutComponent>
-                {window.location.pathname == "/" && <h1>Velkommen</h1>}
-                {window.location.pathname == "/blog" && <Blog />}
+                {window.location.pathname == "/" && <Blog />}
                 {window.location.pathname == "/laeringsplan" && <LearningPlan />}
                 {window.location.pathname == "/laeringsmaal" && <LearningGoals />}
                 {window.location.pathname == "/litteratur" && <Litterature />}

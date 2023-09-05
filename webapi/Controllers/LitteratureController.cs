@@ -10,8 +10,7 @@ namespace webapi.Controllers
         {
             return new List<string>
             {
-                "Kilde",
-                "Kilde"
+                
             };
         }
     }

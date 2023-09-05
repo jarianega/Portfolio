@@ -10,7 +10,7 @@ namespace webapi.Controllers
         {
             return new List<LearningPlansByWeekNumbers>
             {
-                //Week3637(),
+                Week3637(),
                 Week3435()
             };
         }
@@ -20,8 +20,8 @@ namespace webapi.Controllers
             var machineLearning = new LearningPlanBySubject
             (
                 "Fortsat danne overblik, desuden afprøve framework",
-                "Lave 'prototype' i ML.NET",
-                "Fungerende program",
+                "Lave prototype i ML.NET",
+                "Fungerende program, evt. koblet sammen med YARP",
                 "",
                 "",
                 ""
@@ -29,8 +29,8 @@ namespace webapi.Controllers
 
             var softwareSecurity = new LearningPlanBySubject(
                 "Fortsat danne overblik, desuden afprøve framework",
-                "Lave 'prototype' i YARP",
-                "Fungerende program",
+                "Lave prototype i YARP",
+                "Fungerende program, og evt. koblet sammen med ML.NET-prototypen",
                 "",
                 "",
                 ""
@@ -49,9 +49,9 @@ namespace webapi.Controllers
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
                 "Skabe sammenhæng til sikker software",
                 "Orientere mig på nettet, se tutorials",
-                "Struktureret overblik i form af noter (med litteraturhenvisninger)",
-                "",
-                "",
+                "Udkast til læringsmål, struktureret overblik i form af noter (med litteraturhenvisninger), plan for det videre arbejde",
+                "Delvist fuldendt, til gengæld er vi kommet godt fra start med projektarbejdet og jeg har fastlagt mig på at lave en reverse proxy, som vha. machine learning kan 'opsnappe' mulige angreb",
+                "Jeg har været forstyrret af en del andre ting og har haft svært ved at danne mig ordentligt overblik på relativt kort tid, så de næste par uger vil jeg gå lidt mere praktisk til værks og tage udgangspunkt i ML.NET",
                 ""
             );
 
@@ -59,9 +59,9 @@ namespace webapi.Controllers
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål" +
                 "Skabe sammenhæng til machine learning",
                 "Orientere mig på nettet, se tutorials",
-                "Struktureret overblik i form af noter (med litteraturhenvisninger)",
-                "",
-                "",
+                "Udkast til læringsmål, struktureret overblik i form af noter (med litteraturhenvisninger), plan for det videre arbejde",
+                "(Se ovenfor)",
+                "Det samme gælder for sikkerhed, og de næste par uger vil jeg her tage udgangspunkt i YARP",
                 ""
                 );
 
