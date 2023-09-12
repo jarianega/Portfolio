@@ -9,23 +9,24 @@ export default function Blog() {
 
     return <>
         <h1>Blog</h1>
-        <TagFilterComponent
-            data={blogPosts}
-            selected={selectedTag}
-            onChange={(e) => setSelectedTag(e.target.value)} />
-        <div
-            style={{
-                marginTop: "50px",
-                display: "grid"
-            }}>
-            {blogPosts.map((blogPost) => {
-                if (!selectedTag || blogPost.tags.includes(selectedTag)) {
-                    return <BlogPostComponent
-                        blogPost={blogPost}
-                        isOpen={false} />
-                }
-            })}
-        </div>
+        {blogPosts && <>
+            <TagFilterComponent
+                data={blogPosts}
+                selected={selectedTag}
+                onChange={(e) => setSelectedTag(e.target.value)} /><div
+                    style={{
+                        marginTop: "50px",
+                        display: "grid"
+                    }}>
+                {blogPosts.map((blogPost) => {
+                    if (!selectedTag || blogPost.tags.includes(selectedTag)) {
+                        return <BlogPostComponent
+                            blogPost={blogPost}
+                            isOpen={false} />;
+                    }
+                })}
+            </div>
+        </>}
     </>
 }
 
