@@ -6,7 +6,7 @@ export default function LearningPlan() {
 
     return <>
         <h1>Læringsplan</h1>
-        {learningPlans.map((learningPlan) => {
+        {learningPlans && learningPlans.map((learningPlan) => {
             return <>
                 <LearningPlanComponent learningPlan={learningPlan} />
             </>

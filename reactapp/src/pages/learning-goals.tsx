@@ -18,7 +18,7 @@ export default function LearningGoals() {
 
     return <div>
         <h1>Læringsmål</h1>
-        <div
+        {learningGoals && < div
             style={{
                 display: "flex"
             }}>
@@ -28,7 +28,7 @@ export default function LearningGoals() {
             <LearningGoalsComponent
                 subject="Software sikkerhed"
                 learningGoals={learningGoals.softwareSecurity} />
-        </div>
+        </div>}
     </div>
 }
 
