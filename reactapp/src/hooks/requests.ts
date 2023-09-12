@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-export function useGetRequest<T>(relativeUrl: string, defaultValue: T) {
-    const [data, setData] = useState<T>(defaultValue);
+export function useGetRequest<T>(relativeUrl: string, defaultValue?: T) {
+    const [data, setData] = useState<T | null | undefined>(defaultValue);
 
     useEffect(() => {
         async function fetchData() {

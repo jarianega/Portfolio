@@ -3,7 +3,7 @@ import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import { BlogPost } from '../pages/blog';
 
 export default function TagFilterComponent(props: { data: BlogPost[], selected: string | undefined, onChange: (e: any) => void }) {
-    const tags = props.data.flatMap((blogPost) => blogPost.tags.map((tag) => tag));
+    const tags = props.data.flatMap((blogPost) => blogPost.tags);
 
     return <FormControl
         style={{

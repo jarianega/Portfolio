@@ -9,7 +9,7 @@ export default function Litterature() {
             textAlign: "left",
             listStyleType: "none"
         }}>
-            {litterature.map((l) => <li>{ l }</li>)}
+            {litterature && litterature.map((l) => <li>{ l }</li>)}
         </ul>
     </>
 }

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import './MenuLayoutComponent.css';
 import * as React from 'react';
 import { styled, useTheme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
@@ -88,7 +87,8 @@ function PersistentDrawerLeft(props: { children: React.ReactNode }) {
     const [open, setOpen] = useState(false);
 
     const menuItems: MenuItem[] = [
-        { title: "Blog", relativeUrl: "/" },
+        { title: "Hjem", relativeUrl: "/" },
+        { title: "Blog", relativeUrl: "/blog" },
         { title: "Læringsplan", relativeUrl: "/laeringsplan" },
         { title: "Projekt i samarbejde med Nolek", relativeUrl: "/projekt" },
         { title: "Læringsmål", relativeUrl: "/laeringsmaal" },
