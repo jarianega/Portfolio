@@ -6,6 +6,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Container from '@mui/material/Container/Container';
+import { replaceWithBr } from './BlogPostComponent';
 export default function LearningPlanComponent(props: { learningPlan: LearningPlansByWeekNumbers }) {
     function createData(
         subject: string,
@@ -58,25 +59,26 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
                 </TableHead>
                 <TableBody>
                     {rows.map((row) => (
-                        <TableRow
-                            key={row.subject}
-                            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                        >
-                            <TableCell component="th" scope="row">
-                                {row.subject}
-                            </TableCell>
-                            <TableCell>{row.subTarget}</TableCell>
-                            <TableCell>{row.activities}</TableCell>
-                            <TableCell>{row.fulfilmentCriteria}</TableCell>
-                            <TableCell>{row.status}</TableCell>
-                            <TableCell>{row.reflection}</TableCell>
-                            <TableCell>{row.evaluation}</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
+                        <>
+                            <TableRow
+                                key={row.subject}
+                                sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+                            >
+                                <TableCell component="th" scope="row">
+                                    {row.subject}
+                                </TableCell>
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.subTarget) }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.activities) }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.fulfilmentCriteria) }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.status) }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.reflection) }} />
+                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.evaluation) }} />
+                            </TableRow>
+                        </>))}
+                </TableBody >
             </Table>
-        </TableContainer>
-    </Container>
+        </TableContainer >
+    </Container >
 }
 
 interface LearningPlanBySubject {

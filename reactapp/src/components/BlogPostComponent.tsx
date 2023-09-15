@@ -20,13 +20,19 @@ export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: b
                 marginBottom: "50px"
             }} />
         <h3>{blogPost.date}</h3>
-        <h4
-            style={{
-                fontWeight: "normal",
-                textAlign: "justify"
-            }}
-            dangerouslySetInnerHTML={{ __html: replaceWithBr(isOpen ? blogPost.text : `${blogPost.text.substring(0, 270)}...`) }} >
-        </h4>
+        {isOpen ?
+            <h4
+                style={{
+                    fontWeight: "normal",
+                    textAlign: "justify"
+                }}
+                dangerouslySetInnerHTML={{ __html: replaceWithBr(blogPost.text) }} />
+            :
+            <h4
+                style={{
+                    fontWeight: "normal",
+                    textAlign: "justify"
+                }}>{`${blogPost.text.substring(0, 270)}...`}</h4>}
         {isOpen &&
             <h6
                 style={{

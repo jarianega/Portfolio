@@ -26,7 +26,7 @@ export default function MenuLayoutComponent(props: {
     return <PersistentDrawerLeft children={props.children} />
 }
 
-const drawerWidth = 240;
+const drawerWidth = 400;
 
 const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })<{
     open?: boolean;
@@ -77,7 +77,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
     justifyContent: 'flex-end',
 }));
 
-type MenuItem = {
+export type MenuItem = {
     title: string,
     relativeUrl: string
 };
@@ -91,6 +91,7 @@ function PersistentDrawerLeft(props: { children: React.ReactNode }) {
         { title: "Blog", relativeUrl: "/blog" },
         { title: "Læringsplan", relativeUrl: "/laeringsplan" },
         { title: "Projekt i samarbejde med Nolek", relativeUrl: "/projekt" },
+        { title: "Reverse proxy", relativeUrl: "/reverse-proxy" },
         { title: "Læringsmål", relativeUrl: "/laeringsmaal" },
         { title: "Litteratur", relativeUrl: "/litteratur" }
     ]

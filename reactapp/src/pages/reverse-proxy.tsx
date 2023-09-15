@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
-import { useGetRequest } from '../../hooks/requests';
-import { TextResponse } from './index.tsx';
-import { replaceWithBr } from '../../components/BlogPostComponent.tsx';
+import { useGetRequest } from '../hooks/requests.ts';
+import { TextResponse } from './project.tsx';
+import { replaceWithBr } from '../components/BlogPostComponent.tsx';
 
 export default function ReverseProxy() {
     const text = useGetRequest<TextResponse>("project/reverse-proxy");
