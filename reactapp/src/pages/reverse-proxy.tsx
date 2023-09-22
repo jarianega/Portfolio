@@ -2,23 +2,37 @@ import { Typography } from '@mui/material';
 import { useGetRequest } from '../hooks/requests.ts';
 import { TextResponse } from './project.tsx';
 import { replaceWithBr } from '../components/BlogPostComponent.tsx';
+import sekvensdiagram1 from '/sekvensdiagram1.png';
+import sekvensdiagram2 from '/sekvensdiagram2.png';
 
 export default function ReverseProxy() {
     const text = useGetRequest<TextResponse>("project/reverse-proxy");
 
     return <>
         <div
-            style={{
-                display: "flex",
+            //style={{
+              //  display: "flex",
 
+            //}}
+        >
+            {text && <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(text.text) }} width="600px" />}
+            <div style={{
+                marginTop: "20px"
+            } }>
+                <img
+                    src={sekvensdiagram1}
+                    alt="Sekvensdiagram reverse proxy"
+                    width="600px"
+                    height="300px" />
+            </div>
+            <div style={{
+                marginTop: "20px"
             }}>
-            {text && <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(text.text) }} />}
-            <div>
-                {/*<img*/}
-                {/*    src={nolekUi}*/}
-                {/*    alt="Nolek UI"*/}
-                {/*    width="850px"*/}
-                {/*    height="370px" />*/}
+                <img
+                    src={sekvensdiagram2}
+                    alt="Sekvensdiagram reverse proxy"
+                    width="600px"
+                    height="300px" />
             </div>
         </div>
     </>

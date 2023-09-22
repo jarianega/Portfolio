@@ -63,9 +63,10 @@ namespace webapi.Controllers
         {
             return new TextResponse("Jeg laver en reverse proxy, som vha. machine learning evaluerer, om requests fra klienten er en evt. sikkerhedstrussel, og som - hvis " +
                 "requestet vurderes til ikke at være en trussel - sender requestet videre til backenden.\n" +
-                " I reverse proxyen ligger også authentication og authorization.\n" +
-                "Desuden logges et request, hvis det vurderes til at være en mulig trussel.\n" +
-                "Mere info følger.");
+                "I reverse proxyen ligger også authentication og authorization.\n" +
+                "Desuden logges alle requests, så ML-modellen kan trænes yderligere.\n"
+                // + "En reverse proxy er en firewall på applikationslaget, som sidder foran backend serveren, min understøtter HTTP-protokollen"
+                );
         }
     }
 }

@@ -10,6 +10,10 @@ namespace webapi.Controllers
         {
             return new List<LearningPlansByWeekNumbers>
             {
+                //Week4748(),
+                //Week4546(),
+                //Week4344(),
+                //Week4041(),
                 Week3839(),
                 Week3637(),
                 Week3435()
@@ -21,7 +25,7 @@ namespace webapi.Controllers
             var machineLearning = new LearningPlanBySubject
             (
                 "Teste machine learning modeller.",
-                "Indsamle data og afprøve forskellige modeller iht. udvalgte trusler.",
+                "Indsamle data og afprøve forskellige modeller iht. udvalgte trusler.\nLave overbliksdiagrammer.",
                 "En eller flere fungerende machine learning modeller med en accuracy på over 70 %",
                 "",
                 "",
@@ -30,7 +34,7 @@ namespace webapi.Controllers
 
             var softwareSecurity = new LearningPlanBySubject(
                 "Udvælge hvilke trusler, jeg vil fokusere på.",
-                "Afprøve mulige machine learning modeller for forskellige typiske trusler for at se, om det kan lade sig gøre.",
+                "Afprøve mulige machine learning modeller for forskellige typiske trusler for at se, om det kan lade sig gøre.\nLave overbliksdiagrammer.",
                 "Jeg har lagt mig fast på, hvike(n) trussel/trusler, jeg vil opsnappe i min reverse proxy.",
                 "",
                 "",
@@ -38,7 +42,7 @@ namespace webapi.Controllers
                 );
 
             return new LearningPlansByWeekNumbers(
-               "Uge 36-37",
+               "Uge 38-39",
                machineLearning,
                softwareSecurity);
         }

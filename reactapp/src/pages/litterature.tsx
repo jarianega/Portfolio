@@ -1,15 +1,34 @@
 import { useGetRequest } from "../hooks/requests";
 
 export default function Litterature() {
-    const litterature = useGetRequest<string[]>("litterature", []);
+    const litterature = useGetRequest<Reference[]>("litterature", []);
 
     return <>
         <h1>Litteratur</h1>
         <ul style={{
             textAlign: "left",
-            listStyleType: "none"
+            listStyleType: "none",
+            display: "inline"
         }}>
-            {litterature && litterature.map((l) => <li>{ l }</li>)}
+            {litterature && litterature.map((reference) =>
+                <li style={{
+                    marginBottom: "20px",
+                    textIndent: "-1em"
+                }}>
+                    {`${reference.author} (${reference.year}). "${reference.title}." `}
+                    {reference.publisher && <i>{reference.publisher}</i>}
+                    {reference.publisher && ". "}
+                    {"Kan tilgås via: "}
+                    <a href={reference.link}>{reference.link}</a>
+                </li>)}
         </ul>
     </>
+}
+
+interface Reference {
+    author: string,
+    year: string, // (årstal).
+    title: string, // "Titel."
+    publisher: string | null, // kursiv.
+    link: string
 }
