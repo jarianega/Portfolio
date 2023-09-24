@@ -6,13 +6,13 @@ export default function Litterature() {
 
     return <>
         <h1>Litteratur</h1>
-        <ul style={{
-            textAlign: "left",
-            listStyleType: "none",
-            display: "inline"
-        }}>
-            {litterature ?
-                litterature.map((reference) =>
+        {litterature ?
+            <ul style={{
+                textAlign: "left",
+                listStyleType: "none",
+                display: "inline"
+            }}>
+                {litterature.map((reference) =>
                     <li style={{
                         marginBottom: "20px",
                         textIndent: "-1em"
@@ -22,10 +22,10 @@ export default function Litterature() {
                         {reference.publisher && ". "}
                         {"Kan tilgås via: "}
                         <a href={reference.link}>{reference.link}</a>
-                    </li>)
-                :
-                <CircularProgress />}
-        </ul>
+                    </li>)}
+            </ul>
+            :
+            <CircularProgress />}
     </>
 }
 

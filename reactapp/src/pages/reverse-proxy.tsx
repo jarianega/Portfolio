@@ -10,13 +10,14 @@ export default function ReverseProxy() {
     const text = useGetRequest<TextResponse>("project/reverse-proxy");
 
     return <>
-        <div
-        //style={{
-        //  display: "flex",
 
-        //}}
-        >
-            {text ? <>
+        {text ? <>
+            <div
+            //style={{
+            //  display: "flex",
+
+            //}}
+            >
                 <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(text.text) }} width="600px" />
                 <div style={{
                     marginTop: "20px"
@@ -36,11 +37,10 @@ export default function ReverseProxy() {
                         width="600px"
                         height="300px" />
                 </div>
-
-            </>
-                :
-                <CircularProgress />
-            }
-        </div>
+            </div>
+        </>
+            :
+            <CircularProgress />
+        }
     </>
 }
