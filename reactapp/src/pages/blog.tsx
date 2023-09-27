@@ -31,7 +31,8 @@ export default function Blog() {
                 </div>
             </>
             :
-            <CircularProgress />}
+            <CircularProgress />
+        }
     </>
 }
 

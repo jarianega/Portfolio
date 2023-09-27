@@ -10,7 +10,6 @@ export default function ReverseProxy() {
     const text = useGetRequest<TextResponse>("project/reverse-proxy");
 
     return <>
-
         {text ? <>
             <div
             //style={{

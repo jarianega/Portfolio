@@ -32,7 +32,8 @@ export default function LearningGoals() {
                     learningGoals={learningGoals.softwareSecurity} />
             </div>
             :
-            <CircularProgress />}
+            <CircularProgress />
+        }
     </div>
 }
 

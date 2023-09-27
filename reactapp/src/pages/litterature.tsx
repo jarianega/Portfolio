@@ -25,7 +25,8 @@ export default function Litterature() {
                     </li>)}
             </ul>
             :
-            <CircularProgress />}
+            <CircularProgress />
+        }
     </>
 }
 
