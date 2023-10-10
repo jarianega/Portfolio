@@ -33,6 +33,13 @@ export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: b
                     fontWeight: "normal",
                     textAlign: "justify"
                 }}>{`${blogPost.text.substring(0, 270)}...`}</h4>}
+        {isOpen && blogPost.images &&
+            blogPost.images.map((image, index) =>
+                <img
+                    key={index}
+                    src={`data:image/png;base64,${image.file}`}
+                    alt={image.title}
+                    width="100%" />)}
         {isOpen &&
             <h6
                 style={{

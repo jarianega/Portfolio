@@ -13,11 +13,38 @@ namespace webapi.Controllers
                 //Week4748(),
                 //Week4546(),
                 //Week4344(),
-                //Week4041(),
+                Week4041(),
                 Week3839(),
                 Week3637(),
                 Week3435()
             };
+        }
+
+        private LearningPlansByWeekNumbers Week4041()
+        {
+            var machineLearning = new LearningPlanBySubject
+            (
+                "Færdiggøre tests",
+                "",
+                "",
+                "",
+                "",
+                ""
+            );
+
+            var softwareSecurity = new LearningPlanBySubject(
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+                );
+
+            return new LearningPlansByWeekNumbers(
+               "Uge 40-41",
+               machineLearning,
+               softwareSecurity);
         }
 
         private LearningPlansByWeekNumbers Week3839()

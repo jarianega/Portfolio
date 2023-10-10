@@ -17,7 +17,7 @@ export default function LearningGoals() {
 
     const learningGoals = useGetRequest<LearningsGoalsResponse>("learning-goals", emptyLearningsGoalsResponse);
 
-    return <div>
+    return <>
         <h1>Læringsmål</h1>
         {learningGoals ?
             <div
@@ -34,7 +34,7 @@ export default function LearningGoals() {
             :
             <CircularProgress />
         }
-    </div>
+    </>
 }
 
 interface LearningsGoalsResponse {

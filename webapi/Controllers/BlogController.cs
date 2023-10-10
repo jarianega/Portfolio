@@ -8,6 +8,46 @@ public class BlogController : ControllerBase
     [HttpGet("posts")]
     public List<BlogPost> GetBlogPosts()
     {
+        var imagePath = "C:\\Users\\jaga\\source\\repos\\Portfolio\\reactapp\\public\\";
+
+        var octoberNinth = new BlogPost(
+            "9/10-2023",
+            "Efter en snak med Nolek i fredags har jeg besluttet at blande de to, så chain of responsibility bruges til at løbe " +
+            "alle de mulige inputs igennem, mens strategy pattern bruges til at vælge mellem de forskellige strategier for et bestemt input.\n" +
+            "Et udkast til dette ses også nedenfor.",
+            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+            new Image[] {
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "Blanding klasse.png"))),"Chain of resposibility og strategy pattern"),
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "Blanding sekvens.png"))),"Chain of resposibility og strategy pattern") }
+            );
+
+        var octoberSeventh = new BlogPost(
+            "7/10-2023",
+            "Til at udtrække dataen, skal der laves nogle metoder. Jeg har tænkt at løse dette vha. et kodemønster. Nedenfor ses nogle udkast til et par forskellige løsninger, " +
+            "nemlig chain of responsibility og strategy pattern.",
+            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+            new Image[] {
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "COR sekvens.png"))), "Chain of resposibility"),
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "strategy sekvens.png"))), "Chain of responsibility"),
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "COR klasse.png"))), "Strategy pattern"),
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "strategy klasse.png"))), "Strategy pattern") }
+            );
+
+        var octoberFifth = new BlogPost(
+            "5/10-2023",
+            "Da datasættet er rene tekststrenge, skal jeg udtrække rent tekst fra de HTTP requests, som kommer igennem min reverse proxy. Nedenfor ses et billede af de mulige steder, " +
+            "hvorfra brugerinputtet kommer i et HTTP request.",
+            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+            new Image[] {
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "postman eks 2.png"))), "HTTP request inputs"),
+                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "postman eks 3.png"))), "HTTP request headers") }
+            );
+
+        var octoberThird = new BlogPost(
+            "3/10-2023",
+            "Jeg har fundet et datasæt på nettet, som jeg har trænet en machine learning model på baggrund af.",
+            new[] { "Dataindsamling", "Machine learning model brugerinput" });
+
         var septemberTwentyseven = new BlogPost(
             "27/9-2023",
             "Et par overordnede overvejelser om procesmoel og prototype:\n" +
@@ -59,6 +99,10 @@ public class BlogController : ControllerBase
 
         return new List<BlogPost>
         {
+            octoberNinth,
+            octoberSeventh,
+            octoberFifth,
+            octoberThird,
             septemberTwentyseven,
             septemberTwentysix,
             septemberFifteen2,
@@ -71,4 +115,9 @@ public class BlogController : ControllerBase
 public record BlogPost(
 string Date,
 string Text,
-string[] Tags);
+string[] Tags,
+Image[]? Images = default);
+
+public record Image(
+    string File,
+    string Title);

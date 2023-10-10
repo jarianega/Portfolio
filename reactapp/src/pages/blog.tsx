@@ -10,26 +10,25 @@ export default function Blog() {
 
     return <>
         <h1>Blog</h1>
-        {blogPosts ?
-            <>
-                <TagFilterComponent
-                    data={blogPosts}
-                    selected={selectedTag}
-                    onChange={(e) => setSelectedTag(e.target.value)} />
-                <div
-                    style={{
-                        marginTop: "50px",
-                        display: "grid"
-                    }}>
-                    {blogPosts.map((blogPost) => {
-                        if (!selectedTag || blogPost.tags.includes(selectedTag)) {
-                            return <BlogPostComponent
-                                blogPost={blogPost}
-                                isOpen={false} />;
-                        }
-                    })}
-                </div>
-            </>
+        {blogPosts ? <>
+            <TagFilterComponent
+                data={blogPosts}
+                selected={selectedTag}
+                onChange={(e) => setSelectedTag(e.target.value)} />
+            <div
+                style={{
+                    marginTop: "50px",
+                    display: "grid"
+                }}>
+                {blogPosts.map((blogPost) => {
+                    if (!selectedTag || blogPost.tags.includes(selectedTag)) {
+                        return <BlogPostComponent
+                            blogPost={blogPost}
+                            isOpen={false} />;
+                    }
+                })}
+            </div>
+        </>
             :
             <CircularProgress />
         }
@@ -39,5 +38,11 @@ export default function Blog() {
 export interface BlogPost {
     date: string,
     text: string,
-    tags: string[]
+    tags: string[],
+    images: Image[] | null
+}
+
+export interface Image {
+    file: Blob,
+    title: string
 }

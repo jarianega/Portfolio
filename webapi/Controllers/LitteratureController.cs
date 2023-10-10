@@ -54,6 +54,12 @@ namespace webapi.Controllers
 
                 new Reference("Microsoft",
                 "2023",
+                "ML.NET Documentation",
+                null,
+                "https://learn.microsoft.com/en-us/dotnet/machine-learning/"),
+
+                new Reference("Microsoft",
+                "2023",
                 "ML.NET Series",
                 null,
                 "https://learn.microsoft.com/en-us/shows/mlnet/?wt.mc_id=educationalmlnet-c9-niner"),
