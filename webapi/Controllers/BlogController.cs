@@ -8,103 +8,118 @@ public class BlogController : ControllerBase
     [HttpGet("posts")]
     public List<BlogPost> GetBlogPosts()
     {
-        var imagePath = "C:\\Users\\jaga\\source\\repos\\Portfolio\\reactapp\\public\\";
+        var notYet = new BlogPost(
+            "",
+            "Andre mulige modeller (som jeg nok ikke laver og se et-eller-andet-siden)",
+            new[] { "ML model anomaly detection", "ML model malware" });
 
-        var octoberNinth = new BlogPost(
+        var novemberTwo = new BlogPost(
+            "2/11-2023",
+            "Middleware til Olav",
+            new[] { "YARP", "Projektgruppe" });
+
+        var octoberTwentyfive = new BlogPost(
+            "25/10-2023",
+            "Vi er i fredags blevet enige om, at det er ved at være tid til at få koblet vores applikationer sammen. For mit vedkommende betyder det at få publishet min applikation og få peget min YARP middleware på backend serveren, sådan at venligsindede kald forwardes det rigtige sted hen. Da Olav har lavet en APi gateway, skal alle kald fra min reverse proxy blot sendes det ene sted hen.\nI teorien ville min reverse proxy være den eneste af vores applikationer, som har kontakt med internettet, og så ville API gateway mv. ligge skjult bag denne i et internt netværk (se det nederste billede). Alternativt - dvs. hvis API'en skal være offentlig tilgængelig - skal vi sørge for, at det kun er min proxy, som kan få lov at kalde API endpoints i gatewayen, ellers kan klienten kalde API endpointsene direkte og derved bypasse sikkerheden, som jo er pointetn med en reverse proxy. Dette kan gøres vha. et private/public key par (se øverste billede).\nFor at gøre sikkerheden uafhængig af, hvordan vi vælger at hoste vores applikationer, kræver sammenkoblingen for mit vedkommende således også en implementering af dette private/public key sikkerhedspar.",
+            new[] { "YARP", "Projektgruppe" },
+            new Image[] {
+                new Image("network1.png", "Netværksgrænse mellem proxy og microservices"),
+                new Image("network2.png", "Lokalt netværk med forskellige servere")
+            });
+
+        var octoberEleven = new BlogPost(
+            "11/10-2023",
+            "Efter at have forsøgt at implementere dataudtræk metoderne, er jeg endt med følgende (se billeder nedenfor). Selvom det er lidt mere hjemmestrikket, synes jeg, at det er mere simpelt og overskueligt. Tanken er, at requestet sendes til en række af IRequestTextExtractors (vha. dependency injection), og hver af dem håndterer deres del af requestet. BodyExtractoren sender body-delen videre til endnu en række af IBodyTextExtractors (også vha. dependency injection), som hver har en metode til at afgøre, om de kan håndtere body'et. Hvis de kan, kalder de ExtractBodyText-metoden, og hvis ikke, gør de ingenting.",
+            new[] { "Klargøring af data", "ML model brugerinput" },
+            new Image[] {
+                new Image("endelig klasse.png","Endeligt pattern"),
+                new Image("endelig sekvens.png","Endeligt pattern") }
+            );
+
+        var octoberNine = new BlogPost(
             "9/10-2023",
-            "Efter en snak med Nolek i fredags har jeg besluttet at blande de to, så chain of responsibility bruges til at løbe " +
-            "alle de mulige inputs igennem, mens strategy pattern bruges til at vælge mellem de forskellige strategier for et bestemt input.\n" +
-            "Et udkast til dette ses også nedenfor.",
-            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+            "Efter en snak med Nolek i fredags har jeg besluttet at blande de to kodemønstre, så chain of responsibility bruges til at løbe alle de mulige inputs igennem, mens strategy pattern bruges til at vælge mellem de forskellige strategier for et bestemt input. Et udkast til dette ses nedenfor.",
+            new[] { "Klargøring af data", "ML model brugerinput", "Nolek" },
             new Image[] {
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "Blanding klasse.png"))),"Chain of resposibility og strategy pattern"),
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "Blanding sekvens.png"))),"Chain of resposibility og strategy pattern") }
+                new Image("Blanding klasse.png","Chain of resposibility og strategy pattern"),
+                new Image("Blanding sekvens.png","Chain of resposibility og strategy pattern") }
             );
 
-        var octoberSeventh = new BlogPost(
-            "7/10-2023",
-            "Til at udtrække dataen, skal der laves nogle metoder. Jeg har tænkt at løse dette vha. et kodemønster. Nedenfor ses nogle udkast til et par forskellige løsninger, " +
-            "nemlig chain of responsibility og strategy pattern.",
-            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+        var octoberSix = new BlogPost(
+            "6/10-2023",
+            "Til at udtrække dataen fra brugerinputtet i HTTP requestet korrekt, skal der laves nogle metoder. Jeg har tænkt at løse dette vha. et kodemønster. Nedenfor ses nogle udkast til et par forskellige løsninger, nemlig chain of responsibility (de to øverste billeder - hhv. klasse- og sekvensdiagram) og strategy pattern (de to nederste).\nTanken er faldet på disse pga. behovet for at sende et request eller dele af et request igennem forskellige metoder, som håndterer requestet og dets dele forskelligt. Dels skal dele af requestet håndteres forskelligt alt efter, hvad det er for en type indhold, og dels skal alle dele af requestet håndteres før eller siden.\nI chain of responsibility er det op til hver handler at afgøre, om de kan håndtere requestet og/eller om det skal sendes videre.\nI strategy pattern kan en passende algoritme vælges på runtime.",
+            new[] { "Klargøring af data", "ML model brugerinput" },
             new Image[] {
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "COR sekvens.png"))), "Chain of resposibility"),
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "strategy sekvens.png"))), "Chain of responsibility"),
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "COR klasse.png"))), "Strategy pattern"),
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "strategy klasse.png"))), "Strategy pattern") }
+                new Image("COR klasse.png", "Strategy pattern"),
+                new Image("COR sekvens.png", "Chain of resposibility"),
+                new Image("strategy klasse.png", "Strategy pattern"),
+                new Image("strategy sekvens.png", "Chain of responsibility") }
             );
 
-        var octoberFifth = new BlogPost(
+        var octoberFive2 = new BlogPost(
             "5/10-2023",
-            "Da datasættet er rene tekststrenge, skal jeg udtrække rent tekst fra de HTTP requests, som kommer igennem min reverse proxy. Nedenfor ses et billede af de mulige steder, " +
-            "hvorfra brugerinputtet kommer i et HTTP request.",
-            new[] { "Klargøring af data", "Machine learning model brugerinput" },
+            "Da mit datasæt består af tekststrenge (og deres længde), skal jeg udtrække tekst specifikt fra brugerinputs fra de HTTP requests, som kommer igennem min reverse proxy. Nedenfor ses et skærmbillede fra Postman, hvor jeg har forsøgt at markere de mest oplagte steder, hvorfra brugerinputtet kommer i et HTTP request - her har jeg taget et eksempel på et POST kald fra vores SurfsUp-projekt fra sidste semester. Brugerinput kan naturligvis komme ind flere steder fra (eks. via en brugerdefineret header), men jeg har valgt at fokusere på de steder, hvor det er mest oplagt, at brugerinputtet ender i databasen eller bruges aktivt i backenden.\nDet rødmarkerede på billedet er input fra URL'en: stien og query parametre, det gulmarkerede er headers fra requestet (i dette eks. tokens, content type, host mv.), og det blå repræsenterer body'en, som kan sendes som JSON og XML mv.",
+            new[] { "Klargøring af data", "ML model brugerinput" },
             new Image[] {
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "postman eks 2.png"))), "HTTP request inputs"),
-                new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "postman eks 3.png"))), "HTTP request headers") }
+                new Image("postman eks 1.png", "HTTP request inputs"),
+                new Image("postman eks 2.png", "HTTP request headers") }
             );
 
-        var octoberThird = new BlogPost(
-            "3/10-2023",
-            "Jeg har fundet et datasæt på nettet, som jeg har trænet en machine learning model på baggrund af.",
-            new[] { "Dataindsamling", "Machine learning model brugerinput" });
+        var octoberFive1 = new BlogPost(
+            "5/10-2023",
+            "Til at teste min applikation, bruger jeg frameworksne Xunit og NSubstitute. Jeg unittester min machine learning model med alle typer ondsindet input og med venligtsindet input. Desuden unittester jeg min machine learning middleware vha. NSubstitute framewoket. Til slut skal metoderne til dataudtræk unittestes. Desuden overvejer jeg at lave en integrationstest af hele flowet - både en med venligsindet brugerinput og en med ondsindet brugerinput.",
+            new[] { "Testing", "ML model brugerinput", "ML middleware", "Klargøring af data" });
 
         var septemberTwentyseven = new BlogPost(
             "27/9-2023",
-            "Et par overordnede overvejelser om procesmoel og prototype:\n" +
-            "Jeg arbejder cyklisk og reaearcher, udvikler og tester én ML model (dvs. færdiggør ét 'flow' fra requestet modtages til det sendes videre eller logges) " +
-            "ad gangen. Således kan min viden og programmets funktionalitet løbende udvides alt efter behov og tid.\n" +
-            "Jeg startede på en prototype i YARP og ML.NET som en form for proof of concept med tanke på, at prototypen skulle være en throwaway prototype. Den " +
-            "har imidlertid udviklet sig i retning af en evolutionary prototype, og jeg synes egentlig, det giver mening at holde fast i brugen af YARP og ML.NET også " +
-            "til det endelige produkt. Derfor har jeg lagt mig fast på at lave prototypen som en evolutionary prototype frem for en throwaway.",
-            new[] { "Procesmodel", "Prototype" });
+            "Jeg startede på en prototype i YARP og ML.NET som en form for proof of concept med tanke på, at prototypen skulle være en throwaway prototype. Den har imidlertid udviklet sig i retning af en evolutionary prototype, og jeg synes egentlig, det giver mening at holde fast i brugen af YARP og ML.NET også til det endelige produkt. Derfor har jeg lagt mig fast på at lave prototypen som en evolutionary prototype frem for en throwaway.",
+            new[] { "Prototype" });
 
         var septemberTwentysix = new BlogPost(
             "26/9-2023",
-            "Jeg havde egentlig en forestilling om, at jeg disse uger skulle have skabt et overordnet overblik over typer af angreb og " +
-            "hvordan jeg ville tjekke for dem med forskellige ML modeller ved at prøve nogle forskellige ting af. Jeg er i stedet endt med at fokusere på én ML model " +
-            "og har færdiggjort et helt 'flow' for en type trussel, nemlig 'farligt' brugerinput af forskellig karakter (SQL injetion, XXS og lign.). " +
-            "Med 'flow' skal forstås alle trin i et tjek af et HTTP request fra requestet modtages til det sendes videre til den ønskede destination eller logges. " +
-            "Jeg er nu i gang med at teste det og kan derefter arbejde videre med flere eventuelle ML modeller. Nye mål for disse uger er således at få et 'flow' til " +
-            "at virke korrekt fra requestet modtages til det sendes videre. Dette inkluderer testning, logging og registrering til feedback til ML modellen.",
-            new[] { "Læringsplan uge 38-39" });
+            "Jeg havde egentlig en forestilling om, at jeg disse uger skulle have skabt et overordnet overblik over typer af angreb og hvordan jeg ville tjekke for dem med forskellige ML modeller ved at prøve nogle forskellige ting af. Det var nok lidt ambitiøst at nå mere end én model i ét 'sprint', og jeg er i stedet endt med at fokusere på ML modellen for brugerinput for nu. Jeg har for denne færdiggjort et helt 'flow' som et proof of concept. Med 'flow' skal forstås alle 'horisontale' trin i et tjek af et HTTP request fra requestet modtages til det sendes videre til den ønskede destination (se tegningen nedenfor) - eller logges. Logging tilføjer jeg dog først senere.\nNye mål for disse uger er således at få et 'proof of concept flow' til at virke korrekt fra requestet modtages til det sendes videre (med vilkårligt venligsindet brugerinput).\nNæste skridt herefter er at udvide fra proof of concept til hele applikationen - dvs. få struktureret dataudtrækningen af brugerinputtet - og skrive tests, så jeg kan sikre mig, at det hele virker korrekt.",
+            new[] { "Læringsplaner", "Proof of concept", "ML model brugerinput" },
+            new Image[] {
+                new Image("Proof of concept.png", "Proof of concept") }
+            );
+
+        var septemberTwentyone = new BlogPost(
+            "21/9-2023",
+            "Jeg har fundet et datasæt på nettet, som jeg har trænet en machine learning model på baggrund af. Billedet nedenfor er et udsnit af datasættet, hvor jeg har forsøgt at markere features (det gul- og grænmarkerede) og label (den røde cirkel). Features er inputtet til machine learning modellen - her teksten fra brugerinputtet/payloadet og længden på payloadet - mens label er det forventede (eller ønskede) resultat - her \"norm\" eller \"anom\". Den pink parantes er et andet label brugt i datasættet til at afgøre, hvilken type trussel, teksten eventuelt er. Jeg bruger ikke dette labal, da jeg laver en binær klassifikationsmodel.\nJeg har valgt binær klassifikation til min model, fordi jeg blot er interesseret i, om brugerinputtet fra requestet er ondsindet eller ej, og dermed om det skal sendes videre til backend serveren eller ej. Med labeled data som dette, er min machine learning model trænet vha. supervised learning.",
+            new[] { "Dataindsamling", "Features", "Label", "Supervised learning", "ML model brugerinput" },
+            new Image[]
+            {
+                new Image("data.png", "Data udsnit")
+            });
 
         var septemberFifteen2 = new BlogPost(
             "15/9-2023",
-            "Jeg har foreløbigt fået et ASP.NET Core projekt op at køre med YARP og ML.NET. " +
-            "Indtil videre virker det i overensstemmelse med Microsofts tutorials, dvs. YARP-projektet redirecter til example.com og ML.NET " +
-            "machine learning modellen evaluerer, hvorvidt en restaurantanmeldelse er positiv/negativ på baggrund af Microsofts testdata.\n" +
-            "Næste skridt er at prøve at få en eller flere ML modeller til at virke med data, jeg finder på nettet. Dette bliver nok et større arbejde. " +
-            "Forhåbentlig kan jeg finde data, som kan bruges til at skabe modeller, der afgør om forskellige typer af brugerinput fra " +
-            "requests er 'ufarlige'. Evt. andre ting som anomaly detection af antal af request el.lign.",
-            new[] { "ML.NET", "YARP", "ASP.NET Core" });
+            "Jeg har foreløbigt fået et ASP.NET Core projekt op at køre med en YARP middleware og en ML.NET machine learning model. Indtil videre virker det i overensstemmelse med Microsofts tutorials, dvs. YARP-middlewaren redirecter til example.com og ML.NET machine learning modellen evaluerer, hvorvidt en restaurantanmeldelse er positiv/negativ på baggrund af Microsofts testdata.\nNæste skridt er at prøve at få en eller flere ML modeller til at virke med data, jeg finder på nettet. Dette bliver nok et større arbejde. Forhåbentlig kan jeg finde data, som kan bruges til at skabe modeller, der afgør om forskellige typer af brugerinput fra requests er 'ufarlige'. Evt. andre ting som anomaly detection af antal af request el.lign.",
+            new[] { "ML.NET", "YARP", "ASP.NET Core", "ML model brugerinput", "ML model anomaly detection" });
 
         var septemberFifteen1 = new BlogPost(
             "15/9-2023",
-            "Vi har i dag haft andet møde med Nolek dette semester. Jeg var syg til første møde (8/9), så det er første gang, " +
-            "jeg var med dette semester. Min gruppe havde dog været så sød at optage sidste møde, så jeg fik alle informationer med alligevel.\n" +
-            "Indtil videre arbejder vi meget hver for sig og er stadig i gang med at orientere os inden for vores respektive emner. " +
-            "Dog har vi fået skabt nogle fælles rammer, bl.a. i form af et fælles SCRUM-board og en gruppekontrakt (se under Projekt i samarbejde med Nolek).",
-            new[] { "Nolek" });
+            "Vi har i dag haft andet møde med Nolek dette semester. Jeg var syg til første møde (8/9), så det er første gang, jeg var med dette semester. Min gruppe havde dog været sød at optage sidste møde, så jeg fik alle informationer med alligevel.\nIndtil videre arbejder vi meget hver for sig og er stadig i gang med at orientere os inden for vores respektive emner. Jeg er lidt bagud ift. min egen plan pga. sygdom (se næste post for mere info). Dog har vi fået skabt nogle fælles rammer, bl.a. i form af et fælles SCRUM-board og en gruppekontrakt (se under Projekt i samarbejde med Nolek).",
+            new[] { "Nolek", "Projektgruppe" });
 
         var septemberFour = new BlogPost(
             "4/9-2023",
-            "Jeg besluttede mig for at lave en fullstack applikation med en frontend i react og en backend i ASP.NET Core.\n" +
-            "Så kan jeg øve mig lidt i begge frameworks og afprøve det at hoste begge dele.\n" +
-            "Indtil videre hardcoder jeg blot indholdet i backenden, så kan jeg senere sætte en database op, evt. med en adminbruger.\n" +
-            "Indtil videre har jeg brugt en del tid på dette, da det er første gang, jeg prøver kræfter med at publishe, og jeg mangler stadig at tilføje et par ting.\n" +
-            "Desuden har det været sværere at danne overblik over især machine learning faget, end jeg havde forventet.\n" +
-            "Jeg tager derfor fra nu af udgangspunkt i noget mere konkret, dvs. jeg vil forsøge at lave en prototype i ML.NET og en prototype i YARP, " +
-            "evt. koblet sammen fra starten af, evt. koble dem sammen senere.",
-            new[] { "React", "ASP.NET Core", "ML.NET", "YARP", "Prototype" });
+            "Jeg besluttede mig for at bygge porteføljen som en fullstack applikation med en frontend i react og en backend i ASP.NET Core. Så kan jeg øve mig lidt i begge frameworks og afprøve det at hoste begge dele.\nIndtil videre hardcoder jeg blot indholdet i backenden, så kan jeg senere sætte en database op, hvis det bliver relevant, evt. med en adminbruger. Indtil videre har jeg brugt en del tid på dette, da det er første gang, jeg prøver kræfter med at publishe, og jeg mangler stadig at tilføje et par ting.\nDesuden har det været sværere at danne overblik over især machine learning faget, end jeg havde forventet. Jeg tager derfor fra nu af udgangspunkt i noget mere konkret, dvs. jeg vil forsøge at lave en prototype i ML.NET og en prototype i YARP, evt. koblet sammen fra starten af, evt. koble dem sammen senere.\nML.NET er Microsofts open source cross-platform machine learning framework til at skabe og træne egne machine learning modeller inden for .NET platformen.\nYARP står for Yet Another Reverse Proxy og er et Microsoft bibliotek bygget i .NET, som kan hjælpe med at skabe reverse proxy servere.",
+            new[] { "React", "ASP.NET Core", "Prototype", "ML.NET", "YARP" });
 
         return new List<BlogPost>
         {
-            octoberNinth,
-            octoberSeventh,
-            octoberFifth,
-            octoberThird,
+            //notYet,
+            //novemberTwo,
+            octoberTwentyfive,
+            octoberEleven,
+            octoberNine,
+            octoberSix,
+            octoberFive2,
+            octoberFive1,
             septemberTwentyseven,
             septemberTwentysix,
+            septemberTwentyone,
             septemberFifteen2,
             septemberFifteen1,
             septemberFour
@@ -119,5 +134,7 @@ string[] Tags,
 Image[]? Images = default);
 
 public record Image(
-    string File,
+    string RelativePath,
     string Title);
+
+// new Image(Convert.ToBase64String(System.IO.File.ReadAllBytes(Path.Combine(imagePath, "image.png"))), "Title");

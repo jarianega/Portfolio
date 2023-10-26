@@ -3,19 +3,7 @@ import { useGetRequest } from "../hooks/requests";
 import CircularProgress from '@mui/material/CircularProgress';
 
 export default function LearningGoals() {
-    const emptyLearningsGoalsResponse: LearningsGoalsResponse = {
-        machineLearning: {
-            knowledge: [],
-            skills: [],
-            competencies: []
-        }, softwareSecurity: {
-            knowledge: [],
-            skills: [],
-            competencies: []
-        }
-    }
-
-    const learningGoals = useGetRequest<LearningsGoalsResponse>("learning-goals", emptyLearningsGoalsResponse);
+    const learningGoals = useGetRequest<LearningsGoalsResponse>("learning-goals");
 
     return <>
         <h1>Læringsmål</h1>

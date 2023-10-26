@@ -4,39 +4,76 @@ import { TextResponse } from './project.tsx';
 import { replaceWithBr } from '../components/BlogPostComponent.tsx';
 import sekvensdiagram1 from '/sekvensdiagram1.png';
 import sekvensdiagram2 from '/sekvensdiagram2.png';
+import reverseProxy from '/reverse proxy.png';
 import CircularProgress from '@mui/material/CircularProgress';
 
 export default function ReverseProxy() {
-    const text = useGetRequest<TextResponse>("project/reverse-proxy");
+    const proxyText = useGetRequest<TextResponse>("project/reverse-proxy");
 
     return <>
-        {text ? <>
+        <h1>Reverse proxy</h1>
+        {proxyText ? <>
             <div
-            //style={{
-            //  display: "flex",
+                style={{
+                    display: "flex",
+                    gap: "20px"
+                }}>
 
-            //}}
-            >
-                <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(text.text) }} width="600px" />
-                <div style={{
-                    marginTop: "20px"
-                }}>
-                    <img
-                        src={sekvensdiagram1}
-                        alt="Sekvensdiagram reverse proxy"
-                        width="600px"
-                        height="300px" />
+                <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(proxyText.text) }} width="600px" align="left" />
+
+                <div>
+                    <div>
+                        <Typography
+                            width="600px"
+                            style={{ fontSize: "0.8rem" }}>
+                            Nedenfor ses en tegning (hentet fra wikipedia) af hvordan en reverse proxy helt overordnet fungerer/er placeret.
+                        </Typography>
+                        <img
+                            src={reverseProxy}
+                            alt="Reverse proxy"
+                            width="600px"
+                            height="300px" />
+                    </div>
+
+                    <div style={{
+                        marginTop: "20px"
+                    }}>
+                        <Typography
+                            width="600px"
+                            style={{ fontSize: "0.8rem" }}>
+                            Nedenfor ses sekvensdiagrammer af, hvordan min proxy med ML modellen overordnet fungerer.
+                        </Typography>
+                        <img
+                            src={sekvensdiagram1}
+                            alt="Sekvensdiagram reverse proxy"
+                            width="600px"
+                            height="300px" />
+                    </div>
+                    <div style={{
+                        marginTop: "10px"
+                    }}>
+                        <img
+                            src={sekvensdiagram2}
+                            alt="Sekvensdiagram reverse proxy"
+                            width="600px"
+                            height="300px" />
+                    </div>
                 </div>
-                <div style={{
-                    marginTop: "20px"
-                }}>
-                    <img
-                        src={sekvensdiagram2}
-                        alt="Sekvensdiagram reverse proxy"
-                        width="600px"
-                        height="300px" />
-                </div>
+
             </div>
+
+            {/*div style={{
+                marginTop: "40px"
+            }}>
+                <Typography>
+                    Nedenfor ses en tegning af mulige webapplikationstrusler koblet sammen med machine learning modeller, som eventuelt ville kunne bruges til at opsnappe truslen i en reverse proxy som min. For mere info om hver af emnerne se menupunkterne Software sikkerhed og Machine learning.
+                </Typography>
+                <img
+                    src={"'forbind punkterne'-tegning af trulser og modeller (eks. DDoS <-> anomaly detection)"}
+                    alt="Idéer til mulige ML modeller til at opsnappe mulige webapplikationstrusler"
+                    width="600px"
+                    height="300px" />
+            </div>*/}
         </>
             :
             <CircularProgress />

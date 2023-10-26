@@ -12,7 +12,7 @@ namespace webapi.Controllers
             {
                 //Week4748(),
                 //Week4546(),
-                //Week4344(),
+                Week4344(),
                 Week4041(),
                 Week3839(),
                 Week3637(),
@@ -20,12 +20,11 @@ namespace webapi.Controllers
             };
         }
 
-        private LearningPlansByWeekNumbers Week4041()
+        private LearningPlansByWeekNumbers Week4748()
         {
             var machineLearning = new LearningPlanBySubject
             (
-                "Færdiggøre tests",
-                "",
+                "Færdiggøre brugerinput model, evt. tilføje flere funktioner",
                 "",
                 "",
                 "",
@@ -33,13 +32,88 @@ namespace webapi.Controllers
             );
 
             var softwareSecurity = new LearningPlanBySubject(
-                "",
-                "",
+                "Færdiggøre brugerinput model, evt. tilføje flere funktioner",
                 "",
                 "",
                 "",
                 ""
                 );
+
+            return new LearningPlansByWeekNumbers(
+               "Uge 47-48",
+               machineLearning,
+               softwareSecurity);
+        }
+
+        private LearningPlansByWeekNumbers Week4546()
+        {
+            var machineLearning = new LearningPlanBySubject
+            (
+                "Læse og lave side på porteføljen om teori",
+                "Tegning med sammenhæng til trusler",
+                "",
+                "",
+                ""
+            );
+
+            var softwareSecurity = new LearningPlanBySubject(
+                "Læse og lave side på porteføljen om teori",
+                "Tegning med sammenhæng til ML",
+                "",
+                "",
+                ""
+                );
+
+            return new LearningPlansByWeekNumbers(
+               "Uge 45-46",
+               machineLearning,
+               softwareSecurity);
+        }
+
+        private LearningPlansByWeekNumbers Week4344()
+        {
+            var machineLearning = new LearningPlanBySubject
+            (
+                "(Fokus på at koble reverse proxy'en sammen med de andres applikationer)",
+                "",
+                "",
+                "",
+                ""
+            );
+
+            var softwareSecurity = new LearningPlanBySubject(
+                "Koble vores applikationer sammen.",
+                "Undersøge hvordan det giver bedst mening at koble vores applikationer sammen - især ift. API gateway'en. Evt. kode en middleware til API gateway'en el.lign.",
+                "Et (fungerende) sammenhængende projekt.",
+                "",
+                ""
+                );
+
+            return new LearningPlansByWeekNumbers(
+               "Uge 43-44",
+               machineLearning,
+               softwareSecurity);
+        }
+
+        private LearningPlansByWeekNumbers Week4041()
+        {
+            var machineLearning = new LearningPlanBySubject
+            (
+                "Lave data extraction-metoder til ML modellen for brugerinput og tests.",
+                "Kode og tegne for mere overblik.",
+                "Tests, som går igennem, af \n- ML modellen\n- ML middelwaren\n- Data extraction-metoderne\nSekvensdiagrammer for data extraction-metoderne.",
+                "Alle tests går igennem, bortset fra to: JSON body extractor metoden og XML body extractor metoden.",
+                "Der var en del bøvl med testene. Desuden brugte jeg en del tid på at afprøve og beslutte, hvordan mine data extraction metoder skulle implementeres.\nJeg er sådan set tilfreds med resultatet, men mangler at få de to extraction-metoder til at virke korrekt. Jeg sætter det på pause indtil om et par uger, da vi i gruppen er begyndt at overveje, hvordan vi kobler vores applikationer sammen, hvorfor det giver mening at fokusere på det de næste par uger."
+            );
+
+            var softwareSecurity = new LearningPlanBySubject
+            (
+                "(Fokus på ML data extraction-metoder og test)",
+                "",
+                "",
+                "",
+                ""
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 40-41",
@@ -54,18 +128,16 @@ namespace webapi.Controllers
                 "Teste machine learning modeller.",
                 "Indsamle data og afprøve forskellige modeller iht. udvalgte trusler.\nLave overbliksdiagrammer.",
                 "En eller flere fungerende machine learning modeller med en accuracy på over 70 %",
-                "",
-                "",
-                ""
+                "Jeg har fastlagt mig på én model og fået den til at virke.",
+                "Jeg har valgt at fokusere på én model. Andre eventuelle modeller forholder jeg mig teoretisk til. Hvis der er tid, kunne jeg eventuelt implementere flere.\nJeg fik lagt en lidt for ambitiøs plan ift. at indsamle data mv. til flere modeller. Jeg er desuden ikke nået helt i mål med at få lavet nogle ordentlige overbliksdiagrammer, og jeg vil forsøge at gøre dette mere løbende fremover."
             );
 
             var softwareSecurity = new LearningPlanBySubject(
                 "Udvælge hvilke trusler, jeg vil fokusere på.",
                 "Afprøve mulige machine learning modeller for forskellige typiske trusler for at se, om det kan lade sig gøre.\nLave overbliksdiagrammer.",
                 "Jeg har lagt mig fast på, hvike(n) trussel/trusler, jeg vil opsnappe i min reverse proxy.",
-                "",
-                "",
-                ""
+                "Jeg har i forlængelse af den ene machine learning model, som jeg har implementeret, lagt mig fast på blot at opsnappe trusler fra ondsindet brugerinput, dvs. \n- SQL injection\n- XSS\n- Path traversal\n- Command injection\nAndre typer trusler forholder jeg mig teoretisk til.",
+                "(Se ovenfor)"
                 );
 
             return new LearningPlansByWeekNumbers(
@@ -82,9 +154,7 @@ namespace webapi.Controllers
                 "Lave prototype i ML.NET.",
                 "Fungerende program, evt. koblet sammen med YARP.",
                 "Jeg har ligget syg, og har derfor kun nået at afprøve ML.NET og få det til at virke med testdata fra Microsofts tutorial.",
-                "ML.NET har i sig selv været rimelig ligetil. Det er træningsdataen, der kommer til at tage tid, og hvor det måske bliver svært at få fat i noget ordentligt.\n" +
-                "Det kører nu i samme projekt som YARP som en middleware, der kun kalder next(), hvis inputtet ser 'ufarligt' ud.",
-                "Jeg er sådan set ikke helt tilfreds med, hvad jeg har nået indtil videre, men jeg håber at kunne arbejde mere koncentreret fra nu af uden flere forstyrrelser."
+                "ML.NET har i sig selv været rimelig ligetil. Det er træningsdataen, der kommer til at tage tid, og hvor det måske bliver svært at få fat i noget ordentligt.\nDet kører nu i samme projekt som YARP som en middleware, der kun kalder next(), hvis inputtet ser 'ufarligt' ud."
             );
 
             var softwareSecurity = new LearningPlanBySubject(
@@ -92,9 +162,7 @@ namespace webapi.Controllers
                 "Lave prototype i YARP.",
                 "Fungerende program, og evt. koblet sammen med ML.NET-prototypen.",
                 "Ligesom ML.NET har jeg blot afprøvet YARP og set, at det virker.",
-                "Foreløbig bør YARP blot virke, dvs. videreformidle request, når machine learning modellen tillader det.\n" +
-                "Først senere giver det mening rent faktisk at videreformidle det rigtige sted hen.",
-                "(Se ovenfor)"
+                "Foreløbig bør YARP blot virke, dvs. videreformidle request, når machine learning modellen tillader det.\nFørst senere giver det mening rent faktisk at videreformidle det rigtige sted hen."
                 );
 
             return new LearningPlansByWeekNumbers(
@@ -109,21 +177,19 @@ namespace webapi.Controllers
             (
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål.\n" +
                 "Skabe sammenhæng til sikker software.",
-                "Orientere mig på nettet, se tutorials.",
+                "Orientere mig på nettet, se tutorials. Få portefølje op at køre.",
                 "Udkast til læringsmål, struktureret overblik i form af noter (med litteraturhenvisninger), plan for det videre arbejde.",
                 "Delvist fuldendt, til gengæld er vi kommet godt fra start med projektarbejdet og jeg har fastlagt mig på at lave en reverse proxy, som vha. machine learning kan 'opsnappe' mulige angreb.",
-                "Jeg har været forstyrret af en del andre ting og har haft svært ved at danne mig ordentligt overblik på relativt kort tid, så de næste par uger vil jeg gå lidt mere praktisk til værks og tage udgangspunkt i ML.NET.",
-                ""
+                "Jeg har brugt en del tid på at få bygget og publishet min portefølje.\nJeg har været forstyrret af en del andre ting og har haft svært ved at danne mig ordentligt overblik på relativt kort tid, så de næste par uger vil jeg gå lidt mere praktisk til værks og tage udgangspunkt i ML.NET."
             );
 
             var softwareSecurity = new LearningPlanBySubject(
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål.\n" +
                 "Skabe sammenhæng til machine learning.",
-                "Orientere mig på nettet, se tutorials.",
+                "Orientere mig på nettet, se tutorials. Få portefølje op at køre.",
                 "Udkast til læringsmål, struktureret overblik i form af noter (med litteraturhenvisninger), plan for det videre arbejde.",
                 "(Se ovenfor)",
-                "Det samme gælder for sikkerhed, og de næste par uger vil jeg her tage udgangspunkt i YARP.",
-                ""
+                "Det samme gælder for sikkerhed, og de næste par uger vil jeg her tage udgangspunkt i YARP."
                 );
 
              return new LearningPlansByWeekNumbers(
@@ -139,7 +205,6 @@ public record LearningPlanBySubject(
     string Activities,
     string FulfilmentCriteria,
     string Status,
-    string Reflection,
     string Evaluation
     );
 

@@ -10,6 +10,12 @@ namespace webapi.Controllers
         {
             return new List<Reference>
             {
+                new Reference("Ahmad, A.",
+                "2017",
+                "Load Balancer vs. Reverse Proxy vs. API Gateway",
+                "Medium",
+                "https://medium.com/geekculture/load-balancer-vs-reverse-proxy-vs-api-gateway-e9ec5809180c"),
+
                 new Reference("Alshammari, A. & Aldribi, A.",
                 "2021",
                 "Apply machine learning techniques to detect malicious network traffic in cloud computing",
@@ -28,17 +34,47 @@ namespace webapi.Controllers
                 null,
                 "https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/"),
 
+                new Reference("Decker, A.",
+                "2022",
+                "Cybersecurity: The Ulmtimate Guide to Defending Against Cyber Attacks",
+                "HubSpot",
+                "https://blog.hubspot.com/marketing/cybersecurity?hubs_content=blog.hubspot.com%2Fwebsite%2Fapi-security&hubs_content-cta=%20cybersecurity"),
+
+                //new Reference("freeCodeCamp.org",
+                //"2022",
+                //"Machine Learning for Everybody – Full Course",
+                //"Youtube",
+                //"https://www.youtube.com/watch?v=i_LwzRVP7bg"),
+
+                new Reference("Grewal, D.",
+                "2023",
+                "API Gateway vs API Proxy: Understanding The Difference",
+                "Kong",
+                "https://konghq.com/blog/engineering/api-gateway-vs-api-proxy-understanding-the-differences"),
+
                 //new Reference("Hershberger, J.",
                 //"2023",
                 //"How to Block Data Exfiltration Before It Becomes a Full-Blown Breach",
                 //"Intrusion",
                 //"https://www.intrusion.com/blog/how-to-block-data-exfiltration-before-it-becomes-a-full-blown-breach/"),
-
+                
                 new Reference("John V.",
                 "2022",
                 "How to Secure a Network Service with a Reverse Proxy",
                 "JSCAPE",
                 "https://www.jscape.com/blog/securing-network-services-with-a-reverse-proxy"),
+
+                new Reference("Jovanović, M.",
+                "2023",
+                "Implementing an API Gateway For Microservices With YARP",
+                null,
+                "https://www.milanjovanovic.tech/blog/implementing-an-api-gateway-for-microservices-with-yarp"),
+
+                new Reference("Juviler, J.",
+                "2023",
+                "API Security Best Practices: 10+ Tips to Keep Your Data Safe",
+                "HubSpot",
+                "https://blog.hubspot.com/website/api-security#types-of-cyberattacks"),
 
                 new Reference("Kaspersky",
                 "2023",
@@ -46,12 +82,36 @@ namespace webapi.Controllers
                 null,
                 "https://www.kaspersky.dk/resource-center/definitions/firewall"),
 
+                new Reference("Kaspersky",
+                "2023",
+                "IP-spoofing: sådan virker det, og sådan undgår du det",
+                null,
+                "https://www.kaspersky.dk/resource-center/threats/ip-spoofing"),
+
+                new Reference("Kaspersky",
+                "2023",
+                "Kend de forskellige slags malware",
+                null,
+                "https://www.kaspersky.dk/resource-center/threats/types-of-malware"),
+
                 new Reference("Marinho, T.",
                 "2021",
                 "A Deep Learning Approach to Web Application Firewall",
                 "Medium",
                 "https://medium.com/@tarcisioma/a-deep-learning-approach-to-web-application-firewall-c6190a9bd31a"),
 
+                new Reference("MDN web docs",
+                "2023",
+                "Types of attacks",
+                null,
+                "https://developer.mozilla.org/en-US/docs/Web/Security/Types_of_attacks"),
+
+                new Reference("Microsoft",
+                "2023",
+                "What is ML.NET?",
+                null,
+                "https://dotnet.microsoft.com/en-us/learn/ml-dotnet/what-is-mldotnet"),
+                
                 new Reference("Microsoft",
                 "2023",
                 "ML.NET Documentation",
@@ -76,6 +136,56 @@ namespace webapi.Controllers
                 null,
                 "https://microsoft.github.io/reverse-proxy/articles/getting-started.html"),
 
+                new Reference("OWASP",
+                "2021",
+                "OWASP Top Ten",
+                null,
+                "https://owasp.org/www-project-top-ten/#tab=OWASP_Top_10_for_2017_Release_Candidate_2"),
+
+                new Reference("Palo Alto Networks",
+                "2023",
+                "What Is a WAF? Web Application Firexall Explained",
+                null,
+                "https://www.paloaltonetworks.com/cyberpedia/what-is-a-web-application-firewall"),
+
+                new Reference("Palo Alto Networks",
+                "2023",
+                "What Is API Security",
+                null,
+                "https://www.paloaltonetworks.com/cyberpedia/what-is-api-security"),
+
+                // nok de udvalgte fra all topics
+                new Reference("Port Swigger",
+                "2023",
+                "Web Securtiy",
+                null,
+                "https://portswigger.net/web-security/all-topics"),
+
+                // ligesom denne
+                new Reference("Port Swigger",
+                "2023",
+                "HTTP request smuggling",
+                null,
+                "https://portswigger.net/web-security/request-smuggling"),
+
+                new Reference("Pubal, J.",
+                "2021",
+                "Web Application Firewalls",
+                "SANS Institute",
+                "https://sansorg.egnyte.com/dl/70ml4jyHfO"),
+
+                new Reference("Quantopian",
+                "2018",
+                "Classification and Regression in Machine Learning",
+                "Youtube",
+                "https://www.youtube.com/watch?v=TJveOYsK6MY"),
+
+                new Reference("Rishikesh roy",
+                "2023",
+                "Load Balancer vs Reverse Proxy vs API Gateway",
+                "LinkedIn",
+                "https://www.linkedin.com/pulse/load-balancer-vs-reverse-proxy-api-gateway-rishikesh-roy"),
+
                 new Reference("Sajid, H.",
                 "2023",
                 "AI in Cybersecurity: 5 Crucial Applications",
@@ -86,13 +196,55 @@ namespace webapi.Controllers
                 "2022",
                 "Web Application Firewall Using Machine Learning and Features Engineering",
                 "Hindawi",
-                "https://www.hindawi.com/journals/scn/2022/5280158/#abstract")
+                "https://www.hindawi.com/journals/scn/2022/5280158/#abstract"),
+                
+                //new Reference("Simplilearn",
+                //"2018",
+                //"Machine Learning - What Is Machine Learning? Introduction To Machine Learning",
+                //"Youtube",
+                //"https://www.youtube.com/watch?v=ukzFI9rgwfU"),
+
+                new Reference("Simplilearn",
+                "2020",
+                "Classification In Machine Learning | Machine Learning Tutorial | Python Training | Simplilearn",
+                "Youtube",
+                "https://www.youtube.com/watch?v=xG-E--Ak5jg"),
+
+                new Reference("Särökaari, N.",
+                "2012",
+                "How to identify malicious HTTP Requests",
+                "SANS Institute",
+                "https://www.giac.org/paper/gwapt/3526/identify-malicious-http-requests/130350"),
+
+                //new Reference("Tech With Tim",
+                //"2023",
+                //"Introduction to Machine Learning",
+                //"Youtube",
+                //"https://www.youtube.com/watch?v=FIpbrnbVfJk"),
+
+                new Reference("Thompson, K.",
+                "2023",
+                "The 10 Most Common Website Security Attacks (and Hw to Protect Yourself)",
+                "Tripwire",
+                "https://www.tripwire.com/state-of-security/most-common-website-security-attacks-and-how-to-protect-yourself"),
+
+                new Reference("Wildermuth, S.",
+                "2022",
+                "YARP: I Did It Again",
+                "Code Magazine",
+                "https://www.codemag.com/Article/2209031/YARP-I-Did-It-Again"),
+
+                //new Reference("3Blue1Brown",
+                //"2017",
+                //"But what is a neural network? Chapter 1, Deep learning",
+                //"Youtube",
+                //"https://www.youtube.com/watch?v=aircAruvnKk")
             };
         }
     }
 
     public record Reference(
-        string Author, // Efternavn, Initialer 
+        string Author, // Efternavn, Initial(er) 
         string Year,
         string Title,
         string? Publisher,

@@ -14,11 +14,10 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
         activities: string,
         fulfilmentCriteria: string,
         status: string,
-        reflection: string,
         evaluation: string
     ) {
         return {
-            subject, subTarget, activities, fulfilmentCriteria, status, reflection, evaluation
+            subject, subTarget, activities, fulfilmentCriteria, status, evaluation
         };
     }
 
@@ -31,14 +30,12 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
             machineLearning.activities,
             machineLearning.fulfilmentCriteria,
             machineLearning.status,
-            machineLearning.reflection,
             machineLearning.evaluation),
         createData("Software sikkerhed",
             softwareSecurity.subTarget,
             softwareSecurity.activities,
             softwareSecurity.fulfilmentCriteria,
             softwareSecurity.status,
-            softwareSecurity.reflection,
             softwareSecurity.evaluation),
     ];
 
@@ -53,7 +50,6 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
                         <TableCell align="center">Aktiviteter</TableCell>
                         <TableCell align="center">Opfyldelseskriterier</TableCell>
                         <TableCell align="center">Status</TableCell>
-                        <TableCell align="center">Refleksion</TableCell>
                         <TableCell align="center">Evaluering</TableCell>
                     </TableRow>
                 </TableHead>
@@ -71,7 +67,6 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
                                 <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.activities) }} />
                                 <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.fulfilmentCriteria) }} />
                                 <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.status) }} />
-                                <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.reflection) }} />
                                 <TableCell dangerouslySetInnerHTML={{ __html: replaceWithBr(row.evaluation) }} />
                             </TableRow>
                         </>))}
@@ -86,7 +81,6 @@ interface LearningPlanBySubject {
     activities: string,
     fulfilmentCriteria: string,
     status: string,
-    reflection: string,
     evaluation: string
 }
 

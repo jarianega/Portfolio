@@ -9,6 +9,8 @@ import CssBaseline from '@mui/material/CssBaseline';
 import Project from '../pages/project';
 import ReverseProxy from '../pages/reverse-proxy';
 import Home from '../pages';
+import MachineLearning from '../pages/machine-learning';
+import SoftwareSecurity from '../pages/software-security';
 
 const darkTheme = createTheme({
     palette: {
@@ -29,6 +31,8 @@ export default function App() {
                 {window.location.pathname == "/litteratur" && <Litterature />}
                 {window.location.pathname == "/projekt" && <Project />}
                 {window.location.pathname == "/reverse-proxy" && <ReverseProxy />}
+                {window.location.pathname == "/software-security" && <SoftwareSecurity />}
+                {window.location.pathname == "/machine-learning" && <MachineLearning />}
             </MenuLayoutComponent>
         </ThemeProvider>
     )

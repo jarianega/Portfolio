@@ -5,7 +5,7 @@ import { useGetRequest } from "../hooks/requests";
 import CircularProgress from '@mui/material/CircularProgress';
 
 export default function Blog() {
-    const blogPosts = useGetRequest<BlogPost[]>("blog/posts", []);
+    const blogPosts = useGetRequest<BlogPost[]>("blog/posts");
     const [selectedTag, setSelectedTag] = useState<string>();
 
     return <>
@@ -43,6 +43,6 @@ export interface BlogPost {
 }
 
 export interface Image {
-    file: Blob,
+    relativePath: string,
     title: string
 }

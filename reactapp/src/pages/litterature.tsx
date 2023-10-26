@@ -2,7 +2,7 @@ import { useGetRequest } from "../hooks/requests";
 import CircularProgress from '@mui/material/CircularProgress';
 
 export default function Litterature() {
-    const litterature = useGetRequest<Reference[]>("litterature", []);
+    const litterature = useGetRequest<Reference[]>("litterature");
 
     return <>
         <h1>Litteratur</h1>

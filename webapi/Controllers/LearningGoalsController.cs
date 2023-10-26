@@ -12,13 +12,12 @@ public class LearningGoalsController : ControllerBase
         var knowledgeMachineLearning = new List<string>
         {
             "Overordnede begreber inden for machine learning",
-            "Forskellige typer af algoritmer inden for machine learning",
-            "Forskellige typer af frameworks til brug af udvikling af machine learning"
+            "Forskellige typer af algoritmer inden for machine learning"
         };
 
         var skillsMachineLearning = new List<string>
         {
-            "Brug af *et framework*",
+            "Brug af ML.NET",
             "Udvikling af machine learning modeller",
             "Træning af machine learning modeller"
         };
@@ -37,15 +36,16 @@ public class LearningGoalsController : ControllerBase
 
         var knowledgeSoftwareSecurity = new List<string>
         {
-            "Typer af angreb (inden for webapplikationssikkerhed?)",
-            "Typiske sårbarheder",
-            "Typer af forsvar"
+            "Grundlæggende viden om firewalls - herunder isør/med fokus på WAFs (Web Application Firewalls)/reverse proxies",
+            "Typer af angreb inden for webapplikationssikkerhed",
+            "Typiske sårbarheder inden for webapplikationssikkerhed",
+            "Typer af forsvar inden for webapplikationssikkerhed"
         };
 
         var skillsSoftwareSecurity = new List<string>
         {
             "Identificering og opsnapning af *specifikke sårbarheder*",
-            "Reverse proxy"
+            "Reverse proxy med YARP"
         };
 
         var competenciesSoftwareSecurity = new List<string>

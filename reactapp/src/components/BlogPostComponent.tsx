@@ -6,7 +6,7 @@ import { BlogPost } from '../pages/blog';
 
 export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: boolean }) {
     const [isOpen, setIsOpen] = useState(props.isOpen);
-    let blogPost = props.blogPost;
+    const blogPost = props.blogPost;
 
     return <Container
         style={{
@@ -37,7 +37,7 @@ export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: b
             blogPost.images.map((image, index) =>
                 <img
                     key={index}
-                    src={`data:image/png;base64,${image.file}`}
+                    src={`/${image.relativePath}`}
                     alt={image.title}
                     width="100%" />)}
         {isOpen &&
