@@ -51,7 +51,7 @@ namespace webapi.Controllers
             var machineLearning = new LearningPlanBySubject
             (
                 "Få de sidste ting på plads ift. ML modellen og middleware for trusselsforudsigelse ift. brugerinput for at få projektet til at virke helt korrekt efter hensigten.",
-                "Lave JSON og XML body extractors færdig,\nGemme brugerinput og labelresultat i lokal database,\nEvaluere brugerinputs undervejs i stedet for til sidst i middlewaren.",
+                "Lave JSON og XML body extractors færdig,\nEvaluere brugerinputs undervejs i stedet for til sidst i middlewaren.",
                 "",
                 "",
                 ""
