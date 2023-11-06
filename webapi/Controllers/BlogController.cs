@@ -13,14 +13,14 @@ public class BlogController : ControllerBase
             "Andre mulige modeller (som jeg nok ikke laver og se et-eller-andet-siden)",
             new[] { "ML model anomaly detection", "ML model malware" });
 
-        var novemberTwo = new BlogPost(
-            "2/11-2023",
-            "Middleware til Olav",
+        var novemberSix = new BlogPost(
+            "6/11-2023",
+            "Jeg har kodet en middleware til API gatewayen og lagt den op som NuGet-pakke. Den laver en signatur ud fra dataen fra HTTP requestet (lige nu uden headers) og proxyens public key, hvilket den bruger til at tjekke, at requestet rent faktisk kommer fra proxyen med den private key, som matcher public key'en.",
             new[] { "YARP", "Projektgruppe" });
 
         var octoberTwentyfive = new BlogPost(
             "25/10-2023",
-            "Vi er i fredags blevet enige om, at det er ved at være tid til at få koblet vores applikationer sammen. For mit vedkommende betyder det at få publishet min applikation og få peget min YARP middleware på backend serveren, sådan at venligsindede kald forwardes det rigtige sted hen. Da Olav har lavet en APi gateway, skal alle kald fra min reverse proxy blot sendes det ene sted hen.\nI teorien ville min reverse proxy være den eneste af vores applikationer, som har kontakt med internettet, og så ville API gateway mv. ligge skjult bag denne i et internt netværk (se det nederste billede). Alternativt - dvs. hvis API'en skal være offentlig tilgængelig - skal vi sørge for, at det kun er min proxy, som kan få lov at kalde API endpoints i gatewayen, ellers kan klienten kalde API endpointsene direkte og derved bypasse sikkerheden, som jo er pointetn med en reverse proxy. Dette kan gøres vha. et private/public key par (se øverste billede).\nFor at gøre sikkerheden uafhængig af, hvordan vi vælger at hoste vores applikationer, kræver sammenkoblingen for mit vedkommende således også en implementering af dette private/public key sikkerhedspar.",
+            "Vi er i fredags blevet enige om, at det er ved at være tid til at få koblet vores applikationer sammen. For mit vedkommende betyder det at få publishet min applikation og få peget min YARP middleware på backend serveren, sådan at venligsindede kald forwardes det rigtige sted hen. Da Olav har lavet en APi gateway, skal alle kald fra min reverse proxy blot sendes det ene sted hen.\nI teorien ville min reverse proxy være den eneste af vores applikationer, som har kontakt med internettet, og så ville API gateway mv. ligge skjult bag denne i et internt netværk (se det nederste billede). Alternativt - dvs. hvis API'en skal være offentlig tilgængelig - skal vi sørge for, at det kun er min proxy, som kan få lov at kalde API endpoints i gatewayen, ellers kan klienten kalde API endpointsene direkte og derved bypasse sikkerheden, som jo er pointetn med en reverse proxy. Dette kan gøres vha. et public/private key par (se øverste billede).\nFor at gøre sikkerheden uafhængig af, hvordan vi vælger at hoste vores applikationer, kræver sammenkoblingen for mit vedkommende således også en implementering af dette public/private key sikkerhedspar. + TEST",
             new[] { "YARP", "Projektgruppe" },
             new Image[] {
                 new Image("network1.png", "Netværksgrænse mellem proxy og microservices"),
@@ -110,7 +110,7 @@ public class BlogController : ControllerBase
         return new List<BlogPost>
         {
             //notYet,
-            //novemberTwo,
+            novemberSix,
             octoberTwentyfive,
             octoberEleven,
             octoberNine,

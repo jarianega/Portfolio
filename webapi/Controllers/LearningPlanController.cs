@@ -11,7 +11,7 @@ namespace webapi.Controllers
             return new List<LearningPlansByWeekNumbers>
             {
                 //Week4748(),
-                //Week4546(),
+                Week4546(),
                 Week4344(),
                 Week4041(),
                 Week3839(),
@@ -24,20 +24,21 @@ namespace webapi.Controllers
         {
             var machineLearning = new LearningPlanBySubject
             (
-                "Færdiggøre brugerinput model, evt. tilføje flere funktioner",
-                "",
+                "Færdiggøre brugerinput model helt, evt. tilføje flere funktioner.\nLæse og lave side på porteføljen om teori.",
+                "Tegning med sammenhæng til software sikkerhed.",
                 "",
                 "",
                 ""
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
-                "Færdiggøre brugerinput model, evt. tilføje flere funktioner",
-                "",
+            var softwareSecurity = new LearningPlanBySubject
+            (
+                "Færdiggøre brugerinput model helt, evt. tilføje flere funktioner.\nLæse og lave side på porteføljen om teori.",
+                "Tegning med sammenhæng til ML.",
                 "",
                 "",
                 ""
-                );
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 47-48",
@@ -49,20 +50,21 @@ namespace webapi.Controllers
         {
             var machineLearning = new LearningPlanBySubject
             (
-                "Læse og lave side på porteføljen om teori",
-                "Tegning med sammenhæng til trusler",
+                "Få de sidste ting på plads ift. ML modellen og middleware for trusselsforudsigelse ift. brugerinput for at få projektet til at virke helt korrekt efter hensigten.",
+                "Lave JSON og XML body extractors færdig,\nGemme brugerinput og labelresultat i lokal database,\nEvaluere brugerinputs undervejs i stedet for til sidst i middlewaren.",
                 "",
                 "",
                 ""
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
-                "Læse og lave side på porteføljen om teori",
-                "Tegning med sammenhæng til ML",
+            var softwareSecurity = new LearningPlanBySubject
+            (
+                "Få de sidste ting på plads for at få projektet til at virke korrekt og i sammenhæng med de andres applikationer.",
+                "Publishe proxyen,\nTilføje middleware NuGet-pakke til API gatewayen,\nTeste hele flowet i fællesskab i gruppen.",
                 "",
                 "",
                 ""
-                );
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 45-46",
@@ -81,13 +83,14 @@ namespace webapi.Controllers
                 ""
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
+            var softwareSecurity = new LearningPlanBySubject
+            (
                 "Koble vores applikationer sammen.",
                 "Undersøge hvordan det giver bedst mening at koble vores applikationer sammen - især ift. API gateway'en. Evt. kode en middleware til API gateway'en el.lign.",
                 "Et (fungerende) sammenhængende projekt.",
-                "",
-                ""
-                );
+                "Jeg har lavet en NuGet-pakke til API gatewayen og en middleware til proxyen og testet, at hele flowet virker korrekt vha. en manuel test. NuGet-pakken skal tilføjes til API gatewayen som middleware og proxyen skal publishes for at nå helt i mål med at koble applikationerne sammen. Derudover skal vi teste det i fællesskab.",
+                "I løbet af de næste par uger skal vi have testet hele vores fælles flow og forberedt en fælles fremlæggelse for Nolek. Jeg skal fokusere på at få alt færdigt, derefter vil jeg forberede mig til eksamen ved at gå mere i dybden med teorien."
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 43-44",
@@ -132,13 +135,14 @@ namespace webapi.Controllers
                 "Jeg har valgt at fokusere på én model. Andre eventuelle modeller forholder jeg mig teoretisk til. Hvis der er tid, kunne jeg eventuelt implementere flere.\nJeg fik lagt en lidt for ambitiøs plan ift. at indsamle data mv. til flere modeller. Jeg er desuden ikke nået helt i mål med at få lavet nogle ordentlige overbliksdiagrammer, og jeg vil forsøge at gøre dette mere løbende fremover."
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
+            var softwareSecurity = new LearningPlanBySubject
+            (
                 "Udvælge hvilke trusler, jeg vil fokusere på.",
                 "Afprøve mulige machine learning modeller for forskellige typiske trusler for at se, om det kan lade sig gøre.\nLave overbliksdiagrammer.",
                 "Jeg har lagt mig fast på, hvike(n) trussel/trusler, jeg vil opsnappe i min reverse proxy.",
                 "Jeg har i forlængelse af den ene machine learning model, som jeg har implementeret, lagt mig fast på blot at opsnappe trusler fra ondsindet brugerinput, dvs. \n- SQL injection\n- XSS\n- Path traversal\n- Command injection\nAndre typer trusler forholder jeg mig teoretisk til.",
                 "(Se ovenfor)"
-                );
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 38-39",
@@ -157,13 +161,14 @@ namespace webapi.Controllers
                 "ML.NET har i sig selv været rimelig ligetil. Det er træningsdataen, der kommer til at tage tid, og hvor det måske bliver svært at få fat i noget ordentligt.\nDet kører nu i samme projekt som YARP som en middleware, der kun kalder next(), hvis inputtet ser 'ufarligt' ud."
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
+            var softwareSecurity = new LearningPlanBySubject
+            (
                 "Fortsat danne overblik, desuden afprøve framework.",
                 "Lave prototype i YARP.",
                 "Fungerende program, og evt. koblet sammen med ML.NET-prototypen.",
                 "Ligesom ML.NET har jeg blot afprøvet YARP og set, at det virker.",
                 "Foreløbig bør YARP blot virke, dvs. videreformidle request, når machine learning modellen tillader det.\nFørst senere giver det mening rent faktisk at videreformidle det rigtige sted hen."
-                );
+            );
 
             return new LearningPlansByWeekNumbers(
                "Uge 36-37",
@@ -183,19 +188,20 @@ namespace webapi.Controllers
                 "Jeg har brugt en del tid på at få bygget og publishet min portefølje.\nJeg har været forstyrret af en del andre ting og har haft svært ved at danne mig ordentligt overblik på relativt kort tid, så de næste par uger vil jeg gå lidt mere praktisk til værks og tage udgangspunkt i ML.NET."
             );
 
-            var softwareSecurity = new LearningPlanBySubject(
+            var softwareSecurity = new LearningPlanBySubject
+            (
                 "Danne overblik over emnet og fastsætte foreløbige læringsmål.\n" +
                 "Skabe sammenhæng til machine learning.",
                 "Orientere mig på nettet, se tutorials. Få portefølje op at køre.",
                 "Udkast til læringsmål, struktureret overblik i form af noter (med litteraturhenvisninger), plan for det videre arbejde.",
                 "(Se ovenfor)",
                 "Det samme gælder for sikkerhed, og de næste par uger vil jeg her tage udgangspunkt i YARP."
-                );
+            );
 
-             return new LearningPlansByWeekNumbers(
-                "Uge 34-35",
-                machineLearning,
-                softwareSecurity);
+            return new LearningPlansByWeekNumbers(
+               "Uge 34-35",
+               machineLearning,
+               softwareSecurity);
         }
     }
 }
