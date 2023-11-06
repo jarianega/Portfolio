@@ -16,7 +16,7 @@ public class BlogController : ControllerBase
         var novemberSix = new BlogPost(
             "6/11-2023",
             "Jeg har kodet en middleware til API gatewayen og lagt den op som NuGet-pakke. Den laver en signatur ud fra dataen fra HTTP requestet (lige nu uden headers) og proxyens public key, hvilket den bruger til at tjekke, at requestet rent faktisk kommer fra proxyen med den private key, som matcher public key'en.",
-            new[] { "YARP", "Projektgruppe" });
+            new[] { "YARP", "Middleware", "Projektgruppe" });
 
         var octoberTwentyfive = new BlogPost(
             "25/10-2023",
@@ -68,7 +68,7 @@ public class BlogController : ControllerBase
         var octoberFive1 = new BlogPost(
             "5/10-2023",
             "Til at teste min applikation, bruger jeg frameworksne Xunit og NSubstitute. Jeg unittester min machine learning model med alle typer ondsindet input og med venligtsindet input. Desuden unittester jeg min machine learning middleware vha. NSubstitute framewoket. Til slut skal metoderne til dataudtræk unittestes. Desuden overvejer jeg at lave en integrationstest af hele flowet - både en med venligsindet brugerinput og en med ondsindet brugerinput.",
-            new[] { "Testing", "ML model brugerinput", "ML middleware", "Klargøring af data" });
+            new[] { "Testing", "ML model brugerinput", "Middleware", "Klargøring af data" });
 
         var septemberTwentyseven = new BlogPost(
             "27/9-2023",

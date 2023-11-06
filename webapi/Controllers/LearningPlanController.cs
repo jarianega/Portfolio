@@ -24,7 +24,7 @@ namespace webapi.Controllers
         {
             var machineLearning = new LearningPlanBySubject
             (
-                "Færdiggøre brugerinput model helt, evt. tilføje flere funktioner.\nLæse og lave side på porteføljen om teori.",
+                "Fokus på teoretisk fundament og side på porteføljen om teori.",
                 "Tegning med sammenhæng til software sikkerhed.",
                 "",
                 "",
@@ -33,7 +33,7 @@ namespace webapi.Controllers
 
             var softwareSecurity = new LearningPlanBySubject
             (
-                "Færdiggøre brugerinput model helt, evt. tilføje flere funktioner.\nLæse og lave side på porteføljen om teori.",
+                "Fokus på teoretisk fundament og side på porteføljen om teori.",
                 "Tegning med sammenhæng til ML.",
                 "",
                 "",
