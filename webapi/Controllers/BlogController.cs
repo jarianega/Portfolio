@@ -28,8 +28,8 @@ public class BlogController : ControllerBase
             "Fremlæggelse for Nolek",
             new[] { "Nolek", "Projektgruppe" });
 
-        var novemberTwenty = new BlogPost(
-            "20/11-2023",
+        var novemberTwentyone = new BlogPost(
+            "21/11-2023",
             "Jeg har installeret NuGet-pakken i API gatewayen og testet det lokalt, og alt virker nu, som det skal.",
             new[] { "YARP", "Projektgruppe" });
 
@@ -152,7 +152,7 @@ public class BlogController : ControllerBase
             //notYet2,
             //notYet1,
             //notYet0,
-            novemberTwenty,
+            //novemberTwentyone,
             novemberForteen,
             novemberNine,
             novemberEight,
