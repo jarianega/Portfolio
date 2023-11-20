@@ -10,20 +10,20 @@ public class LearningGoalsController : ControllerBase
     {
         var knowledgeMachineLearning = new List<string>
         {
-            "Overordnede begreber inden for machine learning",
-            "Forskellige typer af algoritmer inden for machine learning"
+            "Overordnede begreber inden for machine learning - herunder feature, label, supervised og unsupervised learning, klassifikation, regression, accuracy og loss",
+            "Forskellige typer af algoritmer inden for machine learning - herunder neural netværk, naive bayes, lineær og logistisk regression, k-nearest neighbour, k-means clustering og principal component analysis"
         };
 
         var skillsMachineLearning = new List<string>
         {
-            "Brug af ML.NET",
-            "Udvikling af machine learning modeller",
+            "Integrering af machine learning i projekt ved brug af ML.NET",
+            "Klargøring af data til trøning af machine learning modeller",
             "Træning af machine learning modeller"
         };
 
         var competenciesMachineLearning = new List<string>
         {
-            "Vurdering af hvilken type algoritme det er fordelagtigt at bruge hvornår",
+            "Vurdering af hvilken type machine learning algoritme, det er fordelagtigt at bruge hvornår",
             "Vurdering af datatype/-mængde"
         };
 
@@ -35,22 +35,22 @@ public class LearningGoalsController : ControllerBase
 
         var knowledgeSoftwareSecurity = new List<string>
         {
-            "Grundlæggende viden om firewalls - herunder isør/med fokus på WAFs (Web Application Firewalls)/reverse proxies",
-            "Typer af angreb inden for webapplikationssikkerhed",
+            "Grundlæggende viden om Web Application Firewalls - herunder især reverse proxies",
+            "Typer af angreb inden for webapplikationssikkerhed (AppSec)",
             "Typiske sårbarheder inden for webapplikationssikkerhed",
             "Typer af forsvar inden for webapplikationssikkerhed"
         };
 
         var skillsSoftwareSecurity = new List<string>
         {
-            "Identificering og opsnapning af *specifikke sårbarheder*",
-            "Reverse proxy med YARP"
+            "Identificering og opsnapning af SQL injection, OS command injection, XXE injection, NoSQL injection, XSS, path traversal",
+            "Implementering af reverse proxy til sikkerhedsformål med Microsofts YARP (Yet Another Reverse Proxy)"
         };
 
         var competenciesSoftwareSecurity = new List<string>
         {
             "Vurdering af hvilken løsning, der er fordelagtig til hvilken sårbarhed",
-            "Vurdering af, hvor det er fordelagtigt at fokusere på sikkerhed"
+            "Vurdering af, hvor det er fordelagtigt at fokusere på sikkerhed inden for webapplikationsudvikling"
         };
 
         var softwareSecurity = new LearningGoalsBySubject(

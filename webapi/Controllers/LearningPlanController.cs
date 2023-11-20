@@ -10,7 +10,7 @@ namespace webapi.Controllers
         {
             return new List<LearningPlansByWeekNumbers>
             {
-                //Week4748(),
+                Week4748(),
                 Week4546(),
                 Week4344(),
                 Week4041(),
@@ -25,7 +25,7 @@ namespace webapi.Controllers
             var machineLearning = new LearningPlanBySubject
             (
                 "Fokus på teoretisk fundament og side på porteføljen om teori.",
-                "Tegning med sammenhæng til software sikkerhed.",
+                "Tegning med sammenhæng til software sikkerhed.\nBruge ML.NET til at afprøve forskellige algoritmer.",
                 "",
                 "",
                 ""
@@ -52,18 +52,18 @@ namespace webapi.Controllers
             (
                 "Få de sidste ting på plads ift. ML modellen og middleware for trusselsforudsigelse ift. brugerinput for at få projektet til at virke helt korrekt efter hensigten.",
                 "Lave JSON og XML body extractors færdig,\nEvaluere brugerinputs undervejs i stedet for til sidst i middlewaren.",
-                "",
-                "",
-                ""
+                "Fungerende test for JSON og XML extractors og en manuel test, som går igennem, og som evaluerer inputs undervejs som den løber dem igennem og extracter dataen.",
+                "Begge tests fungerer og inputsne evalueres løbende, som dataen extractes.",
+                "Jeg er i mål med, hvad jeg gerne vil ift. machin learning-delen af min reverse proxy. De næste par uger vil jeg derfor fokusere på det teoretiske og evt. lave teoretiske eksperimenter med relation til proxyen."
             );
 
             var softwareSecurity = new LearningPlanBySubject
             (
                 "Få de sidste ting på plads for at få projektet til at virke korrekt og i sammenhæng med de andres applikationer.",
-                "Publishe proxyen,\nTilføje middleware NuGet-pakke til API gatewayen,\nTeste hele flowet i fællesskab i gruppen.",
-                "",
-                "",
-                ""
+                "Publishe proxyen,\nTilføje middleware NuGet-pakke til API gatewayen,\nTeste hele flowet igennem.",
+                "En kørende proxy med forbindelse til API gatewayen, som kun tager imod requests fra proxyen selv.",
+                "Proxyen kører og forwarder til gatewayen, som blokerer reqeusts, som ikke kommer fra proxyen.",
+                "Proxyen fungerer som den skal. Jeg vil derfor også inden for software sikkerhed fokusere på det teoretiske de sidste par uger."
             );
 
             return new LearningPlansByWeekNumbers(

@@ -8,12 +8,52 @@ public class BlogController : ControllerBase
     [HttpGet("posts")]
     public List<BlogPost> GetBlogPosts()
     {
-        var notYet = new BlogPost(
-            "",
+        var notYet2 = new BlogPost(
+            "8/12-2023",
+            "Andre sikkerhedsforanstaltninger, man burde have - i proxyen og i applikationen",
+            new[] { "" });
+
+        var notYet1 = new BlogPost(
+            "7/12-2023",
             "Andre mulige modeller (som jeg nok ikke laver og se et-eller-andet-siden)",
             new[] { "ML model anomaly detection", "ML model malware" });
 
-        var novemberSix = new BlogPost(
+        var notYet00 = new BlogPost(
+            "28/11-2023",
+            "Som del af teoretisk grundlag, prøver jeg selv at træne modeller vha. ML.NET uden AutoML",
+            new[] { "Machine learning", "ML.NET" });
+
+        var notYet0 = new BlogPost(
+            "24/11-2023",
+            "Fremlæggelse for Nolek",
+            new[] { "Nolek", "Projektgruppe" });
+
+        var novemberTwenty = new BlogPost(
+            "20/11-2023",
+            "Jeg har installeret NuGet-pakken i API gatewayen og testet det lokalt, og alt virker nu, som det skal.",
+            new[] { "" });
+
+        var novemberForteen = new BlogPost(
+            "14/11-2023",
+            "Jeg har publishet min reverse proxy vha. Azure og afprøvet sammen med David, at den forwarder requests korrekt. Jeg mangler stadig, at installere NuGet-pakken, som skal tjekke for private key'en, i API gatewayen. Dette er næste skridt og at få det testet lokalt.",
+            new[] { "", "" });
+
+        var novemberNine = new BlogPost(
+            "9/11-2023",
+            "Hvert input bliver nu evalueret løbende, efterhånden som data extractors'ne henter request URL, headers og body ud som strings. Dette skyldes, at jeg har gjort brug af IEnumerables frem for arrays og af yield return i data extractors'ne i stedet for return.",
+            new[] { "Klargøring af data" });
+
+        var novemberEight = new BlogPost(
+            "8/11-2023",
+            "Jeg har færddiggjort mine JSON og XML data extractors. De henter begge property name og property value ud som strings fra alle properties i HTTP body'et. Desuden henter XML extractoren også attributes ud som strings. Alle disse strings evalueres efterfølgende af ML modellen.",
+            new[] { "Klargøring af data" });
+
+        var novemberSix2 = new BlogPost(
+            "6/11-2023",
+            "Jeg testede flowet manuelt, og her viste det sig, at min ML model blokerer alle JavaScript-inputs. Jeg har derfor (foreløbigt) lavet en headers whitelist (indeholdende headers: \"accept\", \"accept-encoding\", \"accept-language\", \"content-length\", \"content-type\", \"user-agent\", \":path\", \"sec-fetch-dest\"). Dette er helt klart ikke den bedste løsning, f.eks. bør \"user-agent\"-headeren ikke være white listed, da value'en nogle gange bruges eksplicit i applikationen (til at tjekke f.eks. at tilpasse responset til typen af device, som requestet kommer fra). Der findes en komplet liste med mulige user-agent values (https://www.useragentstring.com/pages/useragentstring.php), som evt. kunne bruges til i stedet at whiteliste user-agent header values. Det bliver dog måske lidt omfattende at tjekke alle mulige header values for hver whitelisted header, og jeg holder derfor (foreløbigt) fast ved blot at whiteliste en række headers.",
+            new[] { "YARP" });
+
+        var novemberSix1 = new BlogPost(
             "6/11-2023",
             "Jeg har kodet en middleware til API gatewayen og lagt den op som NuGet-pakke. Den laver en signatur ud fra dataen fra HTTP requestet (lige nu uden headers) og proxyens public key, hvilket den bruger til at tjekke, at requestet rent faktisk kommer fra proxyen med den private key, som matcher public key'en.",
             new[] { "YARP", "Middleware", "Projektgruppe" });
@@ -109,8 +149,15 @@ public class BlogController : ControllerBase
 
         return new List<BlogPost>
         {
-            //notYet,
-            novemberSix,
+            //notYet2,
+            //notYet1,
+            //notYet0,
+            novemberTwenty,
+            novemberForteen,
+            novemberNine,
+            novemberEight,
+            novemberSix2,
+            novemberSix1,
             octoberTwentyfive,
             octoberEleven,
             octoberNine,
