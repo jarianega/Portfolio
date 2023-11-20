@@ -31,12 +31,12 @@ public class BlogController : ControllerBase
         var novemberTwenty = new BlogPost(
             "20/11-2023",
             "Jeg har installeret NuGet-pakken i API gatewayen og testet det lokalt, og alt virker nu, som det skal.",
-            new[] { "" });
+            new[] { "YARP", "Projektgruppe" });
 
         var novemberForteen = new BlogPost(
             "14/11-2023",
             "Jeg har publishet min reverse proxy vha. Azure og afprøvet sammen med David, at den forwarder requests korrekt. Jeg mangler stadig, at installere NuGet-pakken, som skal tjekke for private key'en, i API gatewayen. Dette er næste skridt og at få det testet lokalt.",
-            new[] { "", "" });
+            new[] { "YARP" });
 
         var novemberNine = new BlogPost(
             "9/11-2023",
@@ -50,7 +50,7 @@ public class BlogController : ControllerBase
 
         var novemberSix2 = new BlogPost(
             "6/11-2023",
-            "Jeg testede flowet manuelt, og her viste det sig, at min ML model blokerer alle JavaScript-inputs. Jeg har derfor (foreløbigt) lavet en headers whitelist (indeholdende headers: \"accept\", \"accept-encoding\", \"accept-language\", \"content-length\", \"content-type\", \"user-agent\", \":path\", \"sec-fetch-dest\"). Dette er helt klart ikke den bedste løsning, f.eks. bør \"user-agent\"-headeren ikke være white listed, da value'en nogle gange bruges eksplicit i applikationen (til at tjekke f.eks. at tilpasse responset til typen af device, som requestet kommer fra). Der findes en komplet liste med mulige user-agent values (https://www.useragentstring.com/pages/useragentstring.php), som evt. kunne bruges til i stedet at whiteliste user-agent header values. Det bliver dog måske lidt omfattende at tjekke alle mulige header values for hver whitelisted header, og jeg holder derfor (foreløbigt) fast ved blot at whiteliste en række headers.",
+            "Jeg testede flowet manuelt, og her viste det sig, at min ML model blokerer alle JavaScript-inputs. Jeg har derfor (foreløbigt) lavet en headers whitelist (indeholdende headers: \"accept\", \"accept-encoding\", \"accept-language\", \"content-length\", \"content-type\", \"user-agent\", \":path\", \"sec-fetch-dest\").\nDette er helt klart ikke den bedste løsning, f.eks. bør \"user-agent\"-headeren ikke være white listed, da value'en nogle gange bruges eksplicit i applikationen (til at tjekke f.eks. at tilpasse responset til typen af device, som requestet kommer fra). Der findes en komplet liste med mulige user-agent values (https://www.useragentstring.com/pages/useragentstring.php), som evt. kunne bruges til i stedet at whiteliste user-agent header values.\nDet bliver dog måske lidt omfattende at tjekke alle mulige header values for hver whitelisted header, og jeg holder derfor (foreløbigt) fast ved blot at whiteliste en række headers.",
             new[] { "YARP" });
 
         var novemberSix1 = new BlogPost(
