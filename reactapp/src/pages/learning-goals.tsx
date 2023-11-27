@@ -10,7 +10,8 @@ export default function LearningGoals() {
         {learningGoals ?
             <div
                 style={{
-                    display: "flex"
+                    display: "flex",
+                    flex: "0, 0, auto"
                 }}>
                 <LearningGoalsComponent
                     subject="Machine learning"
