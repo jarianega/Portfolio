@@ -24,7 +24,7 @@ public class LearningGoalsController : ControllerBase
         var competenciesMachineLearning = new List<string>
         {
             "Vurdering af hvilken type machine learning algoritme, det er fordelagtigt at bruge hvornår",
-            "Vurdering af datatype/-mængde"
+            "Vurdering af datatype og -mængde"
         };
 
         var machineLearning = new LearningGoalsBySubject(
@@ -36,7 +36,7 @@ public class LearningGoalsController : ControllerBase
         var knowledgeSoftwareSecurity = new List<string>
         {
             "Grundlæggende viden om Web Application Firewalls - herunder især reverse proxies",
-            "Typer af angreb inden for webapplikationssikkerhed (AppSec)",
+            "Typer af angreb inden for webapplikationssikkerhed",
             "Typiske sårbarheder inden for webapplikationssikkerhed",
             "Typer af forsvar inden for webapplikationssikkerhed"
         };

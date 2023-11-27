@@ -23,14 +23,14 @@ public class BlogController : ControllerBase
             "Som del af teoretisk grundlag, prøver jeg selv at træne modeller vha. ML.NET uden AutoML",
             new[] { "Machine learning", "ML.NET" });
 
-        var notYet0 = new BlogPost(
+        var novemberTwentyfour2 = new BlogPost(
             "24/11-2023",
-            "Fremlæggelse for Nolek",
+            "Vi har i dag fremlagt vores endelige produkt og lidt om vores proces(ser) for Nolek. Som der står i blog posten umiddelbart nedenfor, virker det kun delvist i praksis, men ellers er vi nået godt i mål med et fælles produkt, og med at koble det hele sammen. Nolek gav feedback på vores præsentation og gode råd til eksamen, hvilket var en god hjælp og en rigtig god afslutning på samarbejdet med Nolek (og hinanden).",
             new[] { "Nolek", "Projektgruppe" });
 
-        var novemberTwentyone = new BlogPost(
-            "21/11-2023",
-            "Jeg har installeret NuGet-pakken i API gatewayen og testet det lokalt, og alt virker nu, som det skal.",
+        var novemberTwentyfour1 = new BlogPost(
+            "24/11-2023",
+            "Jeg har installeret NuGet-pakken i API gatewayen og testet det lokalt. Det virker lokalt (først kun med GET men nu også med POST), men vi har haft mange problemer med at få det til at virke i produktion. Nogle kald kommer stadig ikke korrekt igennem - bl.a. pga. CORS, hvilket vi ikke umiddelbart har kunnet løse.",
             new[] { "YARP", "Projektgruppe" });
 
         var novemberForteen = new BlogPost(
@@ -151,8 +151,8 @@ public class BlogController : ControllerBase
         {
             //notYet2,
             //notYet1,
-            //notYet0,
-            //novemberTwentyone,
+            novemberTwentyfour2,
+            novemberTwentyfour1,
             novemberForteen,
             novemberNine,
             novemberEight,
