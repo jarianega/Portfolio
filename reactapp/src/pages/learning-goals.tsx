@@ -11,7 +11,7 @@ export default function LearningGoals() {
             <div
                 style={{
                     display: "flex",
-                    flex: "0, 0, auto"
+                    flex: "0, 0, auto" //virker ikke når parent element er dispaly: block
                 }}>
                 <LearningGoalsComponent
                     subject="Machine learning"
