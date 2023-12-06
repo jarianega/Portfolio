@@ -32,6 +32,13 @@ namespace webapi.Controllers
                     "https://www.xenonstack.com/blog/machine-learning-security"),
 
                 new Reference(
+                    "Chen, H.",
+                    "2018",
+                    "The Definitive Guide to TensorFlow.NET",
+                    null,
+                    "https://tensorflownet.readthedocs.io/en/latest/FrontCover.html"),
+
+                new Reference(
                     "Cloudflare",
                     "2023",
                     "What is a reverse proxy? Proxy servers explained",
