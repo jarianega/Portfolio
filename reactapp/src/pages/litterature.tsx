@@ -1,5 +1,5 @@
+import Spinner from "../components/Spinner";
 import { useGetRequest } from "../hooks/requests";
-import CircularProgress from '@mui/material/CircularProgress';
 
 export default function Litterature() {
     const litterature = useGetRequest<Reference[]>("litterature");
@@ -24,7 +24,7 @@ export default function Litterature() {
                 </li>)}
         </ul>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }

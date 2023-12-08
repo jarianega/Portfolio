@@ -26,18 +26,18 @@ namespace webapi.Controllers
             (
                 "Fokus på teoretisk fundament og side på porteføljen om teori.",
                 "Tegning med sammenhæng til software sikkerhed.\nBruge ML.NET til at afprøve forskellige algoritmer.",
-                "",
-                "",
-                ""
+                "Tegning og fungerende modeller.",
+                "Jeg har fået afprøvet forskellige modeller og teknikker i ML.NET. Desuden har jeg forsøgt med samme model men forskellig mængde data.",
+                "Ud fra disse eksperimenter har jeg fået mere indblik i træning og evaluering af en ML.NET model, og hvilke typer algoritmer, der fungerer godt til hvad. Desuden har det styrket mit overblik at få lavet tegninger."
             );
 
             var softwareSecurity = new LearningPlanBySubject
             (
                 "Fokus på teoretisk fundament og side på porteføljen om teori.",
                 "Tegning med sammenhæng til ML.",
-                "",
-                "",
-                ""
+                "Tegning.",
+                "I mål og klar til at færdiggøre og læse op til eksamen.",
+                "Det har styrket mit overblik at lave tegninger."
             );
 
             return new LearningPlansByWeekNumbers(

@@ -4,8 +4,9 @@ import { TextResponse } from './project.tsx';
 import { replaceWithBr } from '../components/BlogPostComponent.tsx';
 import sekvensdiagram1 from '/sekvensdiagram1.png';
 import sekvensdiagram2 from '/sekvensdiagram2.png';
+import forbindelser from '/forbindelser ml sikkerhed og mlnet.png';
 import reverseProxy from '/reverse proxy.png';
-import CircularProgress from '@mui/material/CircularProgress';
+import Spinner from '../components/Spinner.tsx';
 
 export default function ReverseProxy() {
     const proxyText = useGetRequest<TextResponse>("project/reverse-proxy");
@@ -62,21 +63,25 @@ export default function ReverseProxy() {
 
             </div>
 
-            {/*div style={{
+            <div style={{
                 marginTop: "40px"
             }}>
                 <Typography>
-                    Nedenfor ses en tegning af mulige webapplikationstrusler koblet sammen med machine learning modeller, som eventuelt ville kunne bruges til at opsnappe truslen i en reverse proxy som min. For mere info om hver af emnerne se menupunkterne Software sikkerhed og Machine learning.
+                    Nedenfor ses en tegning af mulige webapplikationstrusler koblet sammen med ML.NET 'tasks' (machine learning modeller), som eventuelt ville kunne bruges til at opsnappe trusler i en reverse proxy som min. For mere info om hver af emnerne se menupunkterne Software sikkerhed og Machine learning.
                 </Typography>
-                <img
-                    src={"'forbind punkterne'-tegning af trulser og modeller (eks. DDoS <-> anomaly detection)"}
-                    alt="Idéer til mulige ML modeller til at opsnappe mulige webapplikationstrusler"
-                    width="600px"
-                    height="300px" />
-            </div>*/}
+                <div style={{
+                    marginTop: "10px"
+                }}>
+                    <img
+                        src={forbindelser}
+                        alt="Idéer til mulige ML modeller til at opsnappe mulige webapplikationstrusler"
+                        width="600px"
+                        height="520px" />
+                </div>
+            </div>
         </>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }

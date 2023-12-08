@@ -4,7 +4,7 @@ import arkitekturdiagram from '/arkitekturdiagram.png';
 import domænediagram from '/domænediagram.png';
 import { useGetRequest } from '../hooks/requests';
 import { replaceWithBr } from '../components/BlogPostComponent';
-import CircularProgress from '@mui/material/CircularProgress';
+import Spinner from '../components/Spinner';
 
 export default function Project() {
     const infoText = useGetRequest<TextResponse>("project/info");
@@ -59,7 +59,7 @@ export default function Project() {
                 </div>
             </div>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }

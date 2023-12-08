@@ -60,5 +60,5 @@ export default function BlogPostComponent(props: { blogPost: BlogPost, isOpen: b
 }
 
 export function replaceWithBr(text: string) {
-    return text.replace(/\n/g, "<br />")
+    return text.replace(/\n/g, "<br />").replace(/\t/g, "&nbsp;")
 }

@@ -1,6 +1,6 @@
 import LearningGoalsComponent, { LearningGoalsBySubject } from "../components/LearningGoalsComponent"
+import Spinner from "../components/Spinner";
 import { useGetRequest } from "../hooks/requests";
-import CircularProgress from '@mui/material/CircularProgress';
 
 export default function LearningGoals() {
     const learningGoals = useGetRequest<LearningsGoalsResponse>("learning-goals");
@@ -21,7 +21,7 @@ export default function LearningGoals() {
                     learningGoals={learningGoals.softwareSecurity} />
             </div>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }

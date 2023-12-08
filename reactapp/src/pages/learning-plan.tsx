@@ -1,6 +1,6 @@
 import LearningPlanComponent, { LearningPlansByWeekNumbers } from "../components/LearningPlanComponent";
+import Spinner from "../components/Spinner";
 import { useGetRequest } from "../hooks/requests";
-import CircularProgress from '@mui/material/CircularProgress';
 
 export default function LearningPlan() {
     const learningPlans = useGetRequest<LearningPlansByWeekNumbers[]>("learning-plans");
@@ -15,7 +15,7 @@ export default function LearningPlan() {
             })}
         </>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }

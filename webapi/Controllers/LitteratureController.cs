@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography.Xml;
 
 namespace webapi.Controllers
 {
@@ -8,7 +9,7 @@ namespace webapi.Controllers
         [HttpGet("")]
         public List<Reference> GetLitterature()
         {
-            return new List<Reference>
+            var references = new List<Reference>
             {
                 new Reference(
                     "Ahmad, A.",
@@ -66,13 +67,6 @@ namespace webapi.Controllers
                     "Kong",
                     "https://konghq.com/blog/engineering/api-gateway-vs-api-proxy-understanding-the-differences"),
 
-                //new Reference(
-                //  "Hershberger, J.",
-                //  "2023",
-                //  "How to Block Data Exfiltration Before It Becomes a Full-Blown Breach",
-                //  "Intrusion",
-                //  "https://www.intrusion.com/blog/how-to-block-data-exfiltration-before-it-becomes-a-full-blown-breach/"),
-                
                 new Reference(
                     "John V.",
                     "2022",
@@ -242,13 +236,6 @@ namespace webapi.Controllers
                     "Web Application Firewall Using Machine Learning and Features Engineering",
                     "Hindawi",
                     "https://www.hindawi.com/journals/scn/2022/5280158/#abstract"),
-                
-                //new Reference(
-                //  "Simplilearn",
-                //  "2018",
-                //  "Machine Learning - What Is Machine Learning? Introduction To Machine Learning",
-                //  "Youtube",
-                //  "https://www.youtube.com/watch?v=ukzFI9rgwfU"),
 
                 new Reference(
                     "Simplilearn",
@@ -307,12 +294,37 @@ namespace webapi.Controllers
                     "https://www.youtube.com/watch?v=Ilg3gGewQ5U"),
 
                 //new Reference(
-                //    "3Blue1Brown",
-                //    "2017",
-                //    "Backpropagation calculus. Chapter 4, Deep learning",
-                //    "Youtube",
-                //    "https://www.youtube.com/watch?v=tIeHLnjs5U8")
+                //    "??",
+                //    "??",
+                //    "TensorFlow.NET Documentation",
+                //    null,
+                //    "https://scisharp.github.io/tensorflow-net-docs/#/"),
+
+                
+                //new Reference(
+                //  "Hershberger, J.",
+                //  "2023",
+                //  "How to Block Data Exfiltration Before It Becomes a Full-Blown Breach",
+                //  "Intrusion",
+                //  "https://www.intrusion.com/blog/how-to-block-data-exfiltration-before-it-becomes-a-full-blown-breach/"),
+
+                
+                //new Reference(
+                //  "Simplilearn",
+                //  "2018",
+                //  "Machine Learning - What Is Machine Learning? Introduction To Machine Learning",
+                //  "Youtube",
+                //  "https://www.youtube.com/watch?v=ukzFI9rgwfU"),
+
+                //new Reference(
+                //  "3Blue1Brown",
+                //  "2017",
+                //  "Backpropagation calculus. Chapter 4, Deep learning",
+                //  "Youtube",
+                //  "https://www.youtube.com/watch?v=tIeHLnjs5U8"),
             };
+
+            return references.OrderBy(x => x.Author).ToList();
         }
     }
 

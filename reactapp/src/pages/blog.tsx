@@ -2,7 +2,7 @@ import { useState } from "react";
 import BlogPostComponent from "../components/BlogPostComponent";
 import TagFilterComponent from "../components/TagFilterComponent";
 import { useGetRequest } from "../hooks/requests";
-import CircularProgress from '@mui/material/CircularProgress';
+import Spinner from "../components/Spinner";
 
 export default function Blog() {
     const blogPosts = useGetRequest<BlogPost[]>("blog/posts");
@@ -30,7 +30,7 @@ export default function Blog() {
             </div>
         </>
             :
-            <CircularProgress />
+            <Spinner />
         }
     </>
 }
