@@ -17,8 +17,8 @@ public class LearningGoalsController : ControllerBase
         var skillsMachineLearning = new List<string>
         {
             "Integrering af machine learning i projekt ved brug af ML.NET",
-            "Klargøring af data til trøning af machine learning modeller",
-            "Træning af machine learning modeller"
+            "Klargøring af data til træning af machine learning modeller i ML.NET",
+            "Træning af machine learning modeller i ML.NET"
         };
 
         var competenciesMachineLearning = new List<string>
@@ -38,7 +38,7 @@ public class LearningGoalsController : ControllerBase
             "Grundlæggende viden om Web Application Firewalls - herunder især reverse proxies",
             "Typer af angreb inden for webapplikationssikkerhed",
             "Typiske sårbarheder inden for webapplikationssikkerhed",
-            "Typer af forsvar inden for webapplikationssikkerhed"
+            "Typer af forsvar inden for webapplikationssikkerhed i ASP.NET Core"
         };
 
         var skillsSoftwareSecurity = new List<string>
