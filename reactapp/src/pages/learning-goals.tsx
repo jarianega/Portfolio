@@ -17,7 +17,7 @@ export default function LearningGoals() {
                     subject="Machine learning"
                     learningGoals={learningGoals.machineLearning} />
                 <LearningGoalsComponent
-                    subject="Software sikkerhed"
+                    subject="Softwaresikkerhed"
                     learningGoals={learningGoals.softwareSecurity} />
             </div>
             :

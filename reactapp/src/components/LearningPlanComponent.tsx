@@ -31,7 +31,7 @@ export default function LearningPlanComponent(props: { learningPlan: LearningPla
             machineLearning.fulfilmentCriteria,
             machineLearning.status,
             machineLearning.evaluation),
-        createData("Software sikkerhed",
+        createData("Softwaresikkerhed",
             softwareSecurity.subTarget,
             softwareSecurity.activities,
             softwareSecurity.fulfilmentCriteria,

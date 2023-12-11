@@ -8,24 +8,26 @@ namespace webapi.Controllers
         [HttpGet("software-security")]
         public TextResponse SoftwareSecurity()
         {
-            return new TextResponse("Til højre ses en oversigt over typiske trusler/sårbarheder i webapplikationer og en række sikkerhedsforanstaltninger til at mindske risiciene. En del af disse er indbygget i ASP.NET Core, og disse er markeret med *.\nHer følger en kort forklaring af trusler og sikkerhedsforanstaltninger:" +
+            return new TextResponse("Til højre ses en oversigt over typiske trusler/sårbarheder i webapplikationer og en række sikkerhedsforanstaltninger til at mindske risiciene. Her følger en kort forklaring af trusler og sikkerhedsforanstaltninger:" +
 
-                "\n- Injections: Princippet er det samme hvad enten det er SQL, NoSQL, OS kommandoer, XML eller Javascript (XXS). En ondsindet aktør får vha. injection af SQL (eller et andet database interaktionssprog), OS kommando, XML manipulerende kommandoer, JavaScript eller cmd stisøgning adgang til uautoriseret data, til at manipulere data i databasen, til at installere malware eller lignende. Cross-site scripting (XXS) bruges også typisk til at redirecte en bruger til en ondsindet side. Angrebsfladen er alle datarelaterede inputs (eks. cookies, web forms, brugerinputs fra HTTP posts), som bruges i en eller anden form for databaseinteraktion, interaktion med filsystemet, OS kommando eller servermappe. " +
-                "\n\tParameterized, escaping, sanitizing, encoding (en ondsindet aktør kan dog stadig lykkes med at injecte eller path traverse, hvis denne indsætter encoded JavaScript el.lign. steder, hvor applikationen ikke forventer dette? s. 25), allow list, desuden specifikt for XXS er content-security og same-origin (CORS). Specifikt for ASP.NET Core: Entity framework til interaktion med SQL databaser" +
+                "\n- Injections: Princippet er det samme hvad enten det er SQL, NoSQL, OS kommandoer, XML eller Javascript (XSS). En ondsindet aktør får vha. injection af enten SQL (eller et andet database interaktionssprog), OS kommando, XML manipulerende kommandoer, JavaScript eller cmd sti adgang til uautoriseret data, til at manipulere data i databasen, til at installere malware eller lignende. Cross-site scripting (XXS) bruges også typisk til at redirecte en bruger til en ondsindet side. Angrebsfladen er alle datarelaterede inputs (eks. cookies, web forms, brugerinputs fra HTTP posts), som bruges i en eller anden form for databaseinteraktion, interaktion med filsystemet, OS kommando eller servermappe." +
+                "\n\tSikkerhedsforanstaltning er parameterized inputs, escaping, sanitizing og encoding af input og allow list. Desuden er content-security og same-origin (CORS) foranstaltninger mod XSS. Specifikt for ASP.NET Core: Entity framework til interaktion med SQL databaser, indbygget parameterized inputs, escaping, features til sanitizing, encoding og CORS mv." +
 
-                "\n- SSRF/CSRF: Server-side request forgery (SSRF) henter data fra en brugerdefineret URL uden at validere denne, CRSF ligner XXS men her redirectes brugeren blot til en ondsindet side uden at injecte JavaScript, hvor noget JavaScript vil udføre ondsindede handlinger på vegne af brugeren, kræver dog forudsigelige parametre og en bruger med en aktiv session. Client-side request forgery (CSRF) brugerens browser udfører et request til backenden, uden at brugeren ved dette (eks. vha. XXS), eks. en billedfil som i virkeligheden er et link" +
-                "\n\tCORS, deny by default, allow list, CSRF token" +
+                "\n\n(mere info følger)");
 
-                "\n- Malware: Indtrængende software bevidst designet til at udrette skade, paraplybegreb for en række trusler som vira, spyware, adware, ransomware, orme mv. Kan komme ind i et netværk bl.a. via filer overført via HTTP." +
-                "\n\tAntivirus, IFormFile" +
+                //"\n- SSRF/CSRF: Server-side request forgery (SSRF) henter data fra en brugerdefineret URL uden at validere denne, CRSF ligner XSS men her redirectes brugeren blot til en ondsindet side uden at injecte JavaScript, hvor noget JavaScript vil udføre ondsindede handlinger på vegne af brugeren, kræver dog forudsigelige parametre og en bruger med en aktiv session. Client-side request forgery (CSRF) brugerens browser udfører et request til backenden, uden at brugeren ved dette (eks. vha. XXS), eks. en billedfil som i virkeligheden er et link" +
+                //"\n\tCORS, deny by default, allow list, CSRF token" +
 
-                "\n- Authentication sårbarheder: JWT " +
+                //"\n- Malware: Indtrængende software bevidst designet til at udrette skade, paraplybegreb for en række trusler som vira, spyware, adware, ransomware, orme mv. Kan komme ind i et netværk bl.a. via filer overført via HTTP." +
+                //"\n\tAntivirus, IFormFile" +
+
+                //"\n- Authentication sårbarheder: JWT " +
                 
-                "\n- Denial of Service (DoS): En ondsindet aktør overbelaster med vilje en server ved gentagne gange at requeste den samme ressource (el.lign.) for at få serveren til at gå ned eller være så meget på overarbejde, at ingen andre kan komme i kontakt med den." +
-                "\n\tLogging - i det hele taget en god idé at monitorere adfærd, eks. også alt der har med authentication at gøre" +
+                //"\n- Denial of Service (DoS): En ondsindet aktør overbelaster med vilje en server ved gentagne gange at requeste den samme ressource (el.lign.) for at få serveren til at gå ned eller være så meget på overarbejde, at ingen andre kan komme i kontakt med den." +
+                //"\n\tLogging - i det hele taget en god idé at monitorere adfærd, eks. også alt der har med authentication at gøre" +
                 
-                "\n- MitM: En tredjepart opfanger eller afskærer trafik mellem en webserver og en klient og udgiver sig for at være webserveren for at fange data, typisk i et åbent WiFi netværk." +
-                "\n\tSSL/TLS kryptering");
+                //"\n- MitM: En tredjepart opfanger eller afskærer trafik mellem en webserver og en klient og udgiver sig for at være webserveren for at fange data, typisk i et åbent WiFi netværk." +
+                //"\n\tSSL/TLS kryptering");
         }
 
         [HttpGet("machine-learning")]

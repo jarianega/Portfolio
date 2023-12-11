@@ -9,7 +9,7 @@ export default function SoftwareSecurity() {
     const securityText = useGetRequest<TextResponse>("subjects/software-security");
 
     return <>
-        <h1>Software sikkerhed</h1>
+        <h1>Softwaresikkerhed</h1>
         {securityText ? <>
             <div
             style={{

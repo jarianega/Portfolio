@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography.Xml;
+using static System.Net.WebRequestMethods;
 
 namespace webapi.Controllers
 {
@@ -293,6 +294,20 @@ namespace webapi.Controllers
                     "Youtube",
                     "https://www.youtube.com/watch?v=Ilg3gGewQ5U"),
 
+                new Reference(
+                    "码农乱弹",
+                    "2020",
+                    "Keras for C#/ .NET",
+                    "Youtube",
+                    "https://www.youtube.com/watch?v=bNnHD07enRU&t=28s"),
+
+                new Reference(
+                    "freeCodeCamp.org",
+                    "2022",
+                    "Python TensorFlow for Machine Learning – Neural Network Text Classification Tutorial",
+                    "Youtube",
+                    "https://www.youtube.com/watch?v=VtRLrQ3Ev-U&t=5453s"),
+
                 //new Reference(
                 //    "??",
                 //    "??",
@@ -325,14 +340,14 @@ namespace webapi.Controllers
             };
 
             return references.OrderBy(x => x.Author).ToList();
-        }
     }
+}
 
-    public record Reference(
-        string Author, // Efternavn, Initial(er) 
-        string Year,
-        string Title,
-        string? Publisher,
-        string Link
-        );
+public record Reference(
+    string Author, // Efternavn, Initial(er) 
+    string Year,
+    string Title,
+    string? Publisher,
+    string Link
+    );
 }

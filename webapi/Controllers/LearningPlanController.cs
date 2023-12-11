@@ -25,7 +25,7 @@ namespace webapi.Controllers
             var machineLearning = new LearningPlanBySubject
             (
                 "Fokus på teoretisk fundament og side på porteføljen om teori.",
-                "Tegning med sammenhæng til software sikkerhed.\nBruge ML.NET til at afprøve forskellige algoritmer.",
+                "Tegning med sammenhæng til softwaresikkerhed.\nBruge ML.NET til at afprøve forskellige algoritmer.",
                 "Tegning og fungerende modeller.",
                 "Jeg har fået afprøvet forskellige modeller og teknikker i ML.NET. Desuden har jeg forsøgt med samme model men forskellig mængde data.",
                 "Ud fra disse eksperimenter har jeg fået mere indblik i træning og evaluering af en ML.NET model, og hvilke typer algoritmer, der fungerer godt til hvad. Desuden har det styrket mit overblik at få lavet tegninger."
@@ -63,7 +63,7 @@ namespace webapi.Controllers
                 "Publishe proxyen,\nTilføje middleware NuGet-pakke til API gatewayen,\nTeste hele flowet igennem.",
                 "En kørende proxy med forbindelse til API gatewayen, som kun tager imod requests fra proxyen selv.",
                 "Proxyen kører og forwarder til gatewayen, som blokerer reqeusts, som ikke kommer fra proxyen.",
-                "Proxyen fungerer som den skal. Jeg vil derfor også inden for software sikkerhed fokusere på det teoretiske de sidste par uger."
+                "Proxyen fungerer som den skal. Jeg vil derfor også inden for softwaresikkerhed fokusere på det teoretiske de sidste par uger."
             );
 
             return new LearningPlansByWeekNumbers(

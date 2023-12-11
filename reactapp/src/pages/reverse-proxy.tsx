@@ -67,7 +67,7 @@ export default function ReverseProxy() {
                 marginTop: "40px"
             }}>
                 <Typography>
-                    Nedenfor ses en tegning af mulige webapplikationstrusler koblet sammen med ML.NET 'tasks' (machine learning modeller), som eventuelt ville kunne bruges til at opsnappe trusler i en reverse proxy som min. For mere info om hver af emnerne se menupunkterne Software sikkerhed og Machine learning.
+                    Nedenfor ses en tegning af mulige webapplikationstrusler koblet sammen med ML.NET 'tasks' (machine learning modeller), som eventuelt ville kunne bruges til at opsnappe trusler i en reverse proxy som min. For mere info om hver af emnerne se menupunkterne Softwaresikkerhed og Machine learning.
                 </Typography>
                 <div style={{
                     marginTop: "10px"
