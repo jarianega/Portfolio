@@ -8,8 +8,8 @@ h2 {
 
 .learning-goals {
     text-align: left;
-    /* display: flex; */
-    flex-basis: 100%;
+    display: flex;
+    /* flex-basis: 100%; */
 }
 
 .learning-goals h2 {
