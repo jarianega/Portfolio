@@ -340,6 +340,13 @@ namespace webapi.Controllers
                 //  "How to Block Data Exfiltration Before It Becomes a Full-Blown Breach",
                 //  "Intrusion",
                 //  "https://www.intrusion.com/blog/how-to-block-data-exfiltration-before-it-becomes-a-full-blown-breach/"),
+
+                new Reference(
+                    "Morzeux",
+                    "2023",
+                    "HttpParamsDataset",
+                    "Github",
+                    "https://github.com/Morzeux/HttpParamsDataset?tab=readme-ov-file"),
             };
 
             return references.OrderBy(x => x.Author).ToList();
