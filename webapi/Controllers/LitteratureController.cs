@@ -19,12 +19,12 @@ namespace webapi.Controllers
                     "Medium",
                     "https://medium.com/geekculture/load-balancer-vs-reverse-proxy-vs-api-gateway-e9ec5809180c"),
 
-                new Reference(
-                    "Alshammari, A. & Aldribi, A.",
-                    "2021",
-                    "Apply machine learning techniques to detect malicious network traffic in cloud computing",
-                    "Journal of Big Data 8, nr. 9",
-                    "https://journalofbigdata.springeropen.com/articles/10.1186/s40537-021-00475-1"),
+                //new Reference(
+                //    "Alshammari, A. & Aldribi, A.",
+                //    "2021",
+                //    "Apply machine learning techniques to detect malicious network traffic in cloud computing",
+                //    "Journal of Big Data 8, nr. 9",
+                //    "https://journalofbigdata.springeropen.com/articles/10.1186/s40537-021-00475-1"),
 
                 new Reference(
                     "Bhandari, P.",
@@ -110,12 +110,12 @@ namespace webapi.Controllers
                     null,
                     "https://www.kaspersky.dk/resource-center/threats/types-of-malware"),
 
-                new Reference(
-                    "Marinho, T.",
-                    "2021",
-                    "A Deep Learning Approach to Web Application Firewall",
-                    "Medium",
-                    "https://medium.com/@tarcisioma/a-deep-learning-approach-to-web-application-firewall-c6190a9bd31a"),
+                //new Reference(
+                //    "Marinho, T.",
+                //    "2021",
+                //    "A Deep Learning Approach to Web Application Firewall",
+                //    "Medium",
+                //    "https://medium.com/@tarcisioma/a-deep-learning-approach-to-web-application-firewall-c6190a9bd31a"),
 
                 new Reference(
                     "MDN web docs",
@@ -174,6 +174,13 @@ namespace webapi.Controllers
                     "https://owasp.org/www-project-top-ten/#tab=OWASP_Top_10_for_2017_Release_Candidate_2"),
 
                 new Reference(
+                    "OWASP",
+                    "2023",
+                    "DotNet Security Cheat Sheet",
+                    null,
+                    "https://cheatsheetseries.owasp.org/cheatsheets/DotNet_Security_Cheat_Sheet.html"),
+
+                new Reference(
                     "Palo Alto Networks",
                     "2023",
                     "What Is a WAF? Web Application Firexall Explained",
@@ -187,21 +194,12 @@ namespace webapi.Controllers
                     null,
                     "https://www.paloaltonetworks.com/cyberpedia/what-is-api-security"),
 
-                // nok de udvalgte fra all topics
                 new Reference(
                     "Port Swigger",
                     "2023",
                     "Web Securtiy",
                     null,
                     "https://portswigger.net/web-security/all-topics"),
-
-                // ligesom denne
-                new Reference(
-                    "Port Swigger",
-                    "2023",
-                    "HTTP request smuggling",
-                    null,
-                    "https://portswigger.net/web-security/request-smuggling"),
 
                 new Reference(
                     "Pubal, J.",
@@ -294,6 +292,13 @@ namespace webapi.Controllers
                     "Youtube",
                     "https://www.youtube.com/watch?v=Ilg3gGewQ5U"),
 
+                //new Reference(
+                //  "3Blue1Brown",
+                //  "2017",
+                //  "Backpropagation calculus. Chapter 4, Deep learning",
+                //  "Youtube",
+                //  "https://www.youtube.com/watch?v=tIeHLnjs5U8"),
+
                 new Reference(
                     "码农乱弹",
                     "2020",
@@ -308,46 +313,44 @@ namespace webapi.Controllers
                     "Youtube",
                     "https://www.youtube.com/watch?v=VtRLrQ3Ev-U&t=5453s"),
 
-                //new Reference(
-                //    "??",
-                //    "??",
-                //    "TensorFlow.NET Documentation",
-                //    null,
-                //    "https://scisharp.github.io/tensorflow-net-docs/#/"),
+                new Reference(
+                    "Gottsegen, G.",
+                    "2023",
+                    "Machine Learning in Cybersecurity: How It Works and Companies to Know",
+                    "Built In",
+                    "https://builtin.com/artificial-intelligence/machine-learning-cybersecurity"),
 
-                
+                new Reference(
+                    "Microsoft",
+                    "2023",
+                    "Cryptographic Signatures",
+                    null,
+                    "https://learn.microsoft.com/en-us/dotnet/standard/security/cryptographic-signatures?fbclid=IwAR2IfRquN2HYgUXEuEX4tgAKY1T2ijqyMliYHcBJAMeAWZkdvwhC9LHsogQ"),
+
+                new Reference(
+                    "SciSharp STACK",
+                    "2023",
+                    "TensorFlow.NET Documentation",
+                    null,
+                    "https://scisharp.github.io/tensorflow-net-docs/#/"),
+
                 //new Reference(
                 //  "Hershberger, J.",
                 //  "2023",
                 //  "How to Block Data Exfiltration Before It Becomes a Full-Blown Breach",
                 //  "Intrusion",
                 //  "https://www.intrusion.com/blog/how-to-block-data-exfiltration-before-it-becomes-a-full-blown-breach/"),
-
-                
-                //new Reference(
-                //  "Simplilearn",
-                //  "2018",
-                //  "Machine Learning - What Is Machine Learning? Introduction To Machine Learning",
-                //  "Youtube",
-                //  "https://www.youtube.com/watch?v=ukzFI9rgwfU"),
-
-                //new Reference(
-                //  "3Blue1Brown",
-                //  "2017",
-                //  "Backpropagation calculus. Chapter 4, Deep learning",
-                //  "Youtube",
-                //  "https://www.youtube.com/watch?v=tIeHLnjs5U8"),
             };
 
             return references.OrderBy(x => x.Author).ToList();
+        }
     }
-}
 
-public record Reference(
-    string Author, // Efternavn, Initial(er) 
-    string Year,
-    string Title,
-    string? Publisher,
-    string Link
-    );
+    public record Reference(
+        string Author, // Efternavn, Initial(er) 
+        string Year,
+        string Title,
+        string? Publisher,
+        string Link
+        );
 }
