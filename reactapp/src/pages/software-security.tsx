@@ -17,7 +17,7 @@ export default function SoftwareSecurity() {
 
             }}
             >
-                <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(securityText.text.substring(0, 1830)) }} width="600px" align="left" />
+                <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(securityText.text.substring(0, 1834)) }} width="600px" align="left" />
                 <div style={{
                     marginLeft: "20px"
                 }}>
@@ -28,7 +28,7 @@ export default function SoftwareSecurity() {
                         height="600px" />
                 </div>
             </div>
-            <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(securityText.text.substring(1830, 200000)) }} width="1140px" align="left" />
+            <Typography dangerouslySetInnerHTML={{ __html: replaceWithBr(securityText.text.substring(1834, 200000)) }} width="1140px" align="left" />
         </>
             :
             <Spinner />
