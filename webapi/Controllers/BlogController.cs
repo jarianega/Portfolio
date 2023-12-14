@@ -10,7 +10,7 @@ public class BlogController : ControllerBase
     {
         var decemberEight = new BlogPost(
             "8/12-2023",
-            "Det er naturligvis i sidste ende en lille del af den overordnede applikationssikkerhed, som en reverse proxy kan stå for. Andre sikkerhedsforanstaltninger, som man altid burde have - i proxyen og i applikationen er authentication, logging, . Desuden har det datasæt, jeg har brugt til at træne min ML model, 'begrænset' mig til at tjekke for SQL injections, XSS, path traversal og OS command injection. Det ville være fordelagtigt også at tjekke for NoSQL og XXE (mv.) i samme ML model. Desuden kunne man med fordel lave et tjek af de cookies, der sendes med i HTTP requestet, hvis der sendes cookies med (hvilket der ikke gør i vores applikationer).",
+            "Det er naturligvis i sidste ende en lille del af den overordnede applikationssikkerhed, som en reverse proxy kan stå for. Andre sikkerhedsforanstaltninger, som man altid burde have - i proxyen og i applikationen er authentication, logging, retningslinjer for kodeord, hvordan man gemmer data, hyppig opdatering af frameworks og tredjepartbiblioteker mv. Desuden har det datasæt, jeg har brugt til at træne min ML model, 'begrænset' mig til at tjekke for SQL injections, XSS, path traversal og OS command injection. Det ville være fordelagtigt også at tjekke for NoSQL, XXE mv. i samme ML model. Desuden kunne man med fordel lave et seperat tjek af eventuelle cookies, der sendes med i HTTP requestet (vores applikationer gør ikke brug af cookies).",
             new[] { "Softwaresikkerhed" });
 
         var decemberSeven = new BlogPost(
