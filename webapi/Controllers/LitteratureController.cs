@@ -347,6 +347,20 @@ namespace webapi.Controllers
                     "HttpParamsDataset",
                     "Github",
                     "https://github.com/Morzeux/HttpParamsDataset?tab=readme-ov-file"),
+
+                new Reference(
+                    "Shung, K. P.",
+                    "2018",
+                    "Accuracy, Precision, Recall or F1?",
+                    "Medium",
+                    "https://towardsdatascience.com/accuracy-precision-recall-or-f1-331fb37c5cb9"),
+
+                new Reference(
+                    "Arifin, Z.",
+                    "2023",
+                    "Model Training Using ML.NET and TensorFlow – A Comparison",
+                    "Mitrais",
+                    "https://www.mitrais.com/news-updates/model-training-using-ml-net-and-tensorflow-a-comparison/"),
             };
 
             return references.OrderBy(x => x.Author).ToList();
