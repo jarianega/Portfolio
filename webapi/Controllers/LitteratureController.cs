@@ -361,6 +361,13 @@ namespace webapi.Controllers
                     "Model Training Using ML.NET and TensorFlow – A Comparison",
                     "Mitrais",
                     "https://www.mitrais.com/news-updates/model-training-using-ml-net-and-tensorflow-a-comparison/"),
+
+                new Reference(
+                    "Sangani, N. K & Zarger, H.",
+                    "2017",
+                    "Machine Learning in Application Security",
+                    "IntechOpen",
+                    "https://www.intechopen.com/chapters/55682"),
             };
 
             return references.OrderBy(x => x.Author).ToList();
